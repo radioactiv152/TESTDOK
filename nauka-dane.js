@@ -1164,3 +1164,57 @@ const DRILLS = {
     { q: "Pętla po wszystkich elementach tablicy.", code: "___ ($oceny as $o) {\n  echo $o;\n}", a: ["foreach"] }
   ]
 };
+
+/* =========================================================================
+   KONFIGURACJA TRENERA INF.03 (czytana przez trener.js)
+========================================================================= */
+MODULES.forEach(m => { m.codeLang = { html: "HTML", css: "CSS", js: "HTML + JavaScript", sql: "SQL", php: "PHP" }[m.id]; });
+const MOD_NOTES = {
+  css: "Przepisz te reguły do własnego pliku styl.css i sprawdź efekt w przeglądarce.",
+  sql: "Ten kod działa tylko na serwerze — wpisz go w XAMPP (phpMyAdmin → zakładka SQL).",
+  php: "Ten kod działa tylko na serwerze — zapisz go jako plik .php w folderze htdocs i otwórz przez http://localhost/."
+};
+MODULES.forEach(m => { m.codeNote = MOD_NOTES[m.id] || ""; });
+
+const CONFIG = {
+  key: "inf03_nauka_v1",
+  badge: "INF.03",
+  langs: null,
+  links: [
+    { href: "INF03.html", text: "📝 Symulator testu" },
+    { href: "nauka-inf04.html", text: "INF.04 · Trener" },
+    { href: "index.html", text: "INF.04 · Laboratorium" }
+  ],
+  drillStrict: ["js", "php"],
+  timerMin: 150,
+  planHint: "Plan rozłoży 7 etapów na dni, które Ci zostały. Bez daty: ok. 10 tygodni po 4–5 godzin tygodniowo.",
+  tightHint: "Zostało mniej niż 4 tygodnie — ucz się codziennie i zacznij od SQL + PHP oraz arkuszy praktycznych (tam najłatwiej stracić punkty).",
+  rules: [
+    ["Kolejność ma znaczenie", "HTML → CSS → JavaScript → SQL → PHP. PHP jest na końcu, bo korzysta z HTML, formularzy i SQL."],
+    ["Krótko, ale często", "30–45 minut dziennie przez 5 dni daje więcej niż 4 godziny raz w tygodniu."],
+    ["Schemat jednej sesji", "5–10 min fiszki → jedna lekcja → przepisz i zmień przykład własnymi rękami → quiz."],
+    ["Pisz kod, nie czytaj", "Egzamin praktyczny (75% do zdania) sprawdza, czy umiesz to zrobić na komputerze, a nie czy pamiętasz teorię."]
+  ],
+  quizFooter: { h: "Pełny test egzaminacyjny", p: "40 pytań, 60 minut, próg 50% — tak jak na prawdziwej części pisemnej.", href: "INF03.html", btn: "Otwórz symulator testu →" },
+  facts: [
+    ["Część pisemna (test przy komputerze)", "40 pytań · 60 min", "Jedna poprawna odpowiedź z czterech. Zdajesz od **50%** (20 punktów)."],
+    ["Część praktyczna (przy komputerze)", "1 zadanie · 150 min", "Baza danych + strona WWW ze skryptem. Zdajesz od **75%** punktów — to trudniejsza część."]
+  ],
+  factsNote: "Aby otrzymać certyfikat kwalifikacji, trzeba zdać obie części. Dokładne terminy i zasady swojej sesji sprawdź w komunikacie CKE i w szkole.",
+  training: {
+    title: "Zadanie treningowe: „Biblioteka szkolna”",
+    intro: "Ćwiczenie przygotowane w formacie arkusza praktycznego (to nie jest oficjalny arkusz CKE). Zrób je w XAMPP, a rozwiązania odsłaniaj dopiero po własnej próbie.",
+    sections: [
+      { h: "1. Baza danych", p: "Utwórz bazę o nazwie `biblioteka`. Poniższy kod zapisz jako plik `biblioteka.sql` i zaimportuj go w phpMyAdmin.",
+        items: [{ label: "Pokaż zawartość pliku biblioteka.sql", code: TRAINING_SQL, copy: true }] },
+      { h: "2. Kwerendy", p: "Zapisz je w pliku `kwerendy.txt`, a wyniki udokumentuj zrzutami `kw1`–`kw4`.",
+        items: TRAINING_QUERIES.map(q => ({ p: "**" + q[0] + ".** " + q[1], label: "Pokaż rozwiązanie", code: q[2] })) },
+      { h: "3. Witryna", points: TRAINING_SITE,
+        items: [
+          { label: "Pokaż przykładowe rozwiązanie: biblioteka.php", code: TRAINING_SOLUTION_PHP, copy: true },
+          { label: "Pokaż przykładowe rozwiązanie: styl.css", code: TRAINING_SOLUTION_CSS, copy: true }
+        ] }
+    ]
+  },
+  outro: { h: "Co dalej: prawdziwe arkusze", html: "<p>Najlepszym materiałem są arkusze praktyczne INF.03 z poprzednich sesji razem z zasadami oceniania — publikuje je Centralna Komisja Egzaminacyjna (<a href=\"https://cke.gov.pl\" target=\"_blank\" rel=\"noopener\">cke.gov.pl</a>, dział egzaminów zawodowych). Zrób co najmniej 4 na czas i po każdym policz punkty według klucza: to pokaże, czy przekraczasz 75%.</p>" }
+};
