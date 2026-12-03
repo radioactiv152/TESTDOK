@@ -1074,3 +1074,93 @@ header, footer {
 footer { clear: both; }
 
 ul { list-style-type: square; }`;
+
+/* =========================================================================
+   ZADANIA „ZRÓB SAM” — jedno krótkie ćwiczenie praktyczne do każdej lekcji
+========================================================================= */
+const LESSON_TASKS = {
+  "html-1": "Utwórz plik `index.html` ze szkieletem strony o tytule „Portfolio” i jednym nagłówkiem. Otwórz go w przeglądarce i sprawdź napis na karcie.",
+  "html-2": "Dodaj do strony listę numerowaną trzech ulubionych filmów, odnośnik otwierany w nowej karcie i obraz z tekstem alternatywnym.",
+  "html-3": "Zbuduj plan lekcji na 3 dni i 4 godziny lekcyjne. Jedną lekcję rozciągnij na dwie godziny za pomocą `rowspan`.",
+  "html-4": "Zrób formularz rejestracji: login, hasło, e-mail, data urodzenia, wybór klasy z listy rozwijanej i zgoda (checkbox). Każde pole z `name` i etykietą `label`.",
+  "html-5": "Podziel stronę na baner, menu, treść główną, panel boczny i stopkę, używając znaczników semantycznych zamiast samych `div`.",
+  "css-1": "Przenieś wszystkie style do pliku `styl.css`. Nadaj jednemu akapitowi klasę, drugiemu id i ostyluj je inaczej. Sprawdź, która reguła wygrywa, gdy element ma jedno i drugie.",
+  "css-2": "Ustaw dla całej strony krój Verdana, tło #ECEFF1, nagłówki w kolorze #1A237E wyśrodkowane, a linki bez podkreślenia.",
+  "css-3": "Zrób „wizytówkę”: blok szerokości 300px wyśrodkowany na stronie, z marginesem wewnętrznym 20px, ramką 2px i zaokrąglonymi rogami.",
+  "css-4": "Ułóż stronę: baner 100%, panel lewy 30%, panel prawy 70%, stopka pod spodem. Zmniejsz okno przeglądarki i sprawdź, czy układ się nie rozpada.",
+  "css-5": "Zapisz jako CSS: „Stopka: kolor tła #263238, biały kolor czcionki, marginesy wewnętrzne 15px, tekst wyrównany do prawej, rozmiar czcionki 80%”.",
+  "js-1": "Zadeklaruj dwie zmienne z liczbami i wypisz na stronie ich sumę, różnicę, iloczyn i resztę z dzielenia.",
+  "js-2": "Napisz funkcję `silnia(n)` z pętlą `for` i wypisz wyniki dla liczb od 1 do 6.",
+  "js-3": "Utwórz tablicę 5 imion. Wypisz je jako listę `<ul>`, a pod spodem podaj najdłuższe imię i liczbę wszystkich liter.",
+  "js-4": "Zrób przycisk „Ukryj / pokaż”, który po kliknięciu chowa i przywraca akapit, oraz pole tekstowe, którego treść pojawia się na żywo w nagłówku.",
+  "js-5": "Napisz kalkulator kosztu przejazdu: dystans w km, spalanie na 100 km i cena paliwa. Wynik zaokrąglij do 2 miejsc. Puste pola mają dać komunikat zamiast `NaN`.",
+  "sql-1": "Utwórz w phpMyAdmin bazę `biblioteka` i zaimportuj do niej plik z zakładki „Egzamin praktyczny”. Zrób zrzut ekranu z widocznymi tabelami.",
+  "sql-2": "Na bazie `biblioteka`: (1) tytuły książek z gatunku „fantastyka”, (2) książki wydane w XIX wieku od najstarszej, (3) tytuły zaczynające się na literę P.",
+  "sql-3": "Na bazie `biblioteka`: (1) liczba wszystkich książek, (2) najstarszy i najnowszy rok wydania, (3) liczba dostępnych książek w każdym gatunku.",
+  "sql-4": "Na bazie `biblioteka`: (1) imię i nazwisko autora przy każdym tytule, (2) liczba książek każdego autora (nazwisko, liczba), (3) tytuły książek Lema.",
+  "sql-5": "Na bazie `biblioteka`: dodaj własnego autora i jego książkę, zmień jej rok wydania, dodaj do tabeli `ksiazki` kolumnę `strony` typu INT, na koniec usuń dodaną książkę.",
+  "php-1": "Zapisz przykład jako `htdocs/test/index.php` i otwórz przez `http://localhost/test/`. Dopisz zmienną z nazwą szkoły i wypisz ją w nagłówku `<h2>`.",
+  "php-2": "Utwórz tablicę asocjacyjną produkt → cena (4 pozycje). Wypisz ją pętlą `foreach` jako tabelę HTML i policz sumę cen.",
+  "php-3": "Zrób formularz z dwiema liczbami i listą rozwijaną działań (+, −, ×, ÷). Po wysłaniu PHP wypisuje wynik; dzielenie przez zero daje komunikat.",
+  "php-4": "Wypisz w PHP wszystkie książki z bazy `biblioteka` jako tabelę: tytuł, rok, gatunek. Pod tabelą podaj liczbę wierszy. Zamknij połączenie.",
+  "php-5": "Dodaj do strony z poprzedniej lekcji formularz dopisujący nową książkę (tytuł, rok, gatunek). Po wysłaniu nowa książka ma od razu być widoczna w tabeli."
+};
+
+/* =========================================================================
+   UZUPEŁNIJ KOD — wpisywanie brakującego fragmentu z pamięci
+   q: polecenie, code: kod z luką ___, a: akceptowane odpowiedzi (pierwsza wzorcowa)
+========================================================================= */
+const DRILLS = {
+  html: [
+    { q: "Odnośnik ma się otwierać w nowej karcie.", code: "<a href=\"strona.html\" ___=\"_blank\">Link</a>", a: ["target"] },
+    { q: "Dodaj tekst alternatywny obrazu.", code: "<img src=\"kot.jpg\" ___=\"Kot na kanapie\">", a: ["alt"] },
+    { q: "Komórka ma zajmować dwie kolumny.", code: "<td ___=\"2\">Razem</td>", a: ["colspan"] },
+    { q: "Formularz ma wysyłać dane metodą POST.", code: "<form action=\"zapisz.php\" ___=\"post\">", a: ["method"] },
+    { q: "Ustaw kodowanie znaków strony.", code: "<meta ___=\"UTF-8\">", a: ["charset"] },
+    { q: "Pole wyboru jednej opcji z kilku.", code: "<input type=\"___\" name=\"plec\" value=\"k\">", a: ["radio"] },
+    { q: "Znacznik listy numerowanej (sama nazwa).", code: "<___>\n  <li>Pierwszy</li>\n</___>", a: ["ol"] },
+    { q: "Podłącz zewnętrzny arkusz stylów.", code: "<link ___=\"stylesheet\" href=\"styl.css\">", a: ["rel"] }
+  ],
+  css: [
+    { q: "Margines wewnętrzny 10px.", code: "div { ___: 10px; }", a: ["padding"] },
+    { q: "Wyśrodkuj tekst nagłówka.", code: "h1 { ___: center; }", a: ["text-align"] },
+    { q: "Ustaw kolor tła strony.", code: "body { ___: #EEEEEE; }", a: ["background-color", "background"] },
+    { q: "Stopka ma się znaleźć pod blokami z float (cała deklaracja).", code: "footer { ___; }", a: ["clear: both"] },
+    { q: "Ustaw krój czcionki.", code: "p { ___: Arial; }", a: ["font-family"] },
+    { q: "Selektor elementu o id „baner”.", code: "___ { height: 80px; }", a: ["#baner"] },
+    { q: "Obramowanie: 1px, linia ciągła, czarna.", code: "table { border: ___; }", a: ["1px solid black", "1px solid #000", "1px solid #000000"] },
+    { q: "Selektor odnośnika, nad którym jest kursor.", code: "___ { color: red; }", a: ["a:hover"] }
+  ],
+  js: [
+    { q: "Pobierz element o id „wynik”.", code: "let el = document.___(\"wynik\");", a: ["getElementById"] },
+    { q: "Odczytaj tekst wpisany w pole formularza.", code: "let x = document.getElementById(\"pole\").___;", a: ["value"] },
+    { q: "Wstaw do elementu tekst ze znacznikami HTML.", code: "el.___ = \"<b>Gotowe</b>\";", a: ["innerHTML"] },
+    { q: "Zamień tekst na liczbę całkowitą.", code: "let n = ___(\"42\");", a: ["parseInt", "Number", "parseFloat"] },
+    { q: "Wywołaj funkcję po kliknięciu przycisku.", code: "<button ___=\"licz()\">Oblicz</button>", a: ["onclick"] },
+    { q: "Zmień kolor tła elementu.", code: "el.style.___ = \"red\";", a: ["backgroundColor", "background"] },
+    { q: "Dodaj liczbę na koniec tablicy.", code: "tab.___(5);", a: ["push"] },
+    { q: "Pętla ma przejść po wszystkich elementach tablicy (operator).", code: "for (let i = 0; i ___ tab.length; i++) { }", a: ["<"] }
+  ],
+  sql: [
+    { q: "Tylko produkty droższe niż 100.", code: "SELECT nazwa FROM produkty ___ cena > 100;", a: ["WHERE"] },
+    { q: "Posortuj od najdroższego.", code: "SELECT * FROM produkty ___ cena DESC;", a: ["ORDER BY"] },
+    { q: "Policz produkty osobno w każdej kategorii.", code: "SELECT kategoria, COUNT(*) FROM produkty ___ kategoria;", a: ["GROUP BY"] },
+    { q: "Zostaw tylko kategorie mające ponad 5 produktów.", code: "SELECT kategoria, COUNT(*) FROM produkty\nGROUP BY kategoria ___ COUNT(*) > 5;", a: ["HAVING"] },
+    { q: "Nazwiska zaczynające się na K.", code: "SELECT * FROM klienci WHERE nazwisko ___ 'K%';", a: ["LIKE"] },
+    { q: "Zmień cenę produktu o id 3.", code: "___ produkty SET cena = 10 WHERE id = 3;", a: ["UPDATE"] },
+    { q: "Połącz zamówienia z klientami.", code: "SELECT * FROM zamowienia JOIN klienci\n___ zamowienia.klient_id = klienci.id;", a: ["ON"] },
+    { q: "Dodaj kolumnę do istniejącej tabeli.", code: "___ klienci ADD telefon VARCHAR(15);", a: ["ALTER TABLE"] },
+    { q: "Dodaj nowy rekord.", code: "INSERT INTO autorzy (imie) ___ ('Jan');", a: ["VALUES"] },
+    { q: "Napisz CAŁĄ kwerendę: wszystkie kolumny z tabeli ksiazki, dla których rok jest większy niż 1950.", code: "___", a: ["SELECT * FROM ksiazki WHERE rok > 1950"] }
+  ],
+  php: [
+    { q: "Połącz się z bazą danych.", code: "$conn = ___('localhost', 'root', '', 'sklep');", a: ["mysqli_connect"] },
+    { q: "Wyślij zapytanie do bazy.", code: "$wynik = ___($conn, \"SELECT * FROM produkty\");", a: ["mysqli_query"] },
+    { q: "Pobieraj wiersze z kluczami będącymi nazwami kolumn.", code: "while ($w = ___($wynik)) {\n  echo $w['nazwa'];\n}", a: ["mysqli_fetch_assoc", "mysqli_fetch_array"] },
+    { q: "Zamknij połączenie z bazą.", code: "___($conn);", a: ["mysqli_close"] },
+    { q: "Odczytaj pole „imie” z formularza wysłanego metodą POST.", code: "$imie = ___['imie'];", a: ["$_POST"] },
+    { q: "Połącz dwa teksty (operator).", code: "echo \"Witaj \" ___ $imie;", a: ["."] },
+    { q: "Sprawdź, czy pole formularza zostało przesłane.", code: "if (___($_POST['imie'])) { }", a: ["isset", "!empty"] },
+    { q: "Pętla po wszystkich elementach tablicy.", code: "___ ($oceny as $o) {\n  echo $o;\n}", a: ["foreach"] }
+  ]
+};
