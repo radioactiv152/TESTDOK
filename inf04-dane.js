@@ -473,6 +473,156 @@ int main() {
     return 0;
 }`
       }
+    },
+    {
+      id: "kon-5", t: "Napisy (łańcuchy znaków)", stdin: "Programowanie\n",
+      pts: [
+        "Napis to ciąg znaków ponumerowanych **od 0** — tak jak tablica. Pierwszy znak to `tekst[0]` (w Javie `tekst.charAt(0)`).",
+        "Długość: Python `len(tekst)`, C# `tekst.Length`, Java `tekst.length()`, C++ `tekst.length()`.",
+        "Po napisie przechodzi się pętlą znak po znaku — tak rozwiązuje się zadania typu „policz samogłoski”, „policz wystąpienia litery”, „odwróć napis”.",
+        "Wielkie i małe litery: Python `upper()` / `lower()`, C# `ToUpper()` / `ToLower()`, Java `toUpperCase()` / `toLowerCase()`, C++ funkcje `toupper` / `tolower` dla pojedynczego znaku.",
+        "Sprawdzenie, czy znak należy do zbioru: Python `znak in \"aeiouy\"`, C# i Java `\"aeiouy\".IndexOf(znak) >= 0` / `indexOf`, C++ `find(znak) != string::npos`.",
+        "**Java:** napisy porównuj metodą `equals`, nie operatorem `==`.",
+        "Zadania na napisach często łączą się z dokumentacją i testami — funkcja „policz samogłoski” ma jasne dane wejściowe i wynik, więc łatwo ją przetestować."
+      ],
+      code: {
+        py: `tekst = input("Podaj słowo: ")
+
+print("Długość:", len(tekst))
+print("Pierwsza litera:", tekst[0])
+print("Wielkimi literami:", tekst.upper())
+
+samogloski = 0
+for znak in tekst.lower():
+    if znak in "aeiouy":
+        samogloski += 1
+print("Liczba samogłosek:", samogloski)
+
+odwrocony = ""
+for znak in tekst:
+    odwrocony = znak + odwrocony
+print("Od końca:", odwrocony)
+
+if tekst == odwrocony:
+    print("To jest palindrom")
+else:
+    print("To nie jest palindrom")`,
+        cs: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.Write("Podaj słowo: ");
+        string tekst = Console.ReadLine();
+
+        Console.WriteLine("Długość: " + tekst.Length);
+        Console.WriteLine("Pierwsza litera: " + tekst[0]);
+        Console.WriteLine("Wielkimi literami: " + tekst.ToUpper());
+
+        int samogloski = 0;
+        foreach (char znak in tekst.ToLower())
+        {
+            if ("aeiouy".IndexOf(znak) >= 0)
+            {
+                samogloski++;
+            }
+        }
+        Console.WriteLine("Liczba samogłosek: " + samogloski);
+
+        string odwrocony = "";
+        foreach (char znak in tekst)
+        {
+            odwrocony = znak + odwrocony;
+        }
+        Console.WriteLine("Od końca: " + odwrocony);
+
+        if (tekst == odwrocony)
+        {
+            Console.WriteLine("To jest palindrom");
+        }
+        else
+        {
+            Console.WriteLine("To nie jest palindrom");
+        }
+    }
+}`,
+        java: `import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Podaj słowo: ");
+        String tekst = sc.nextLine();
+
+        System.out.println("Długość: " + tekst.length());
+        System.out.println("Pierwsza litera: " + tekst.charAt(0));
+        System.out.println("Wielkimi literami: " + tekst.toUpperCase());
+
+        int samogloski = 0;
+        String male = tekst.toLowerCase();
+        for (int i = 0; i < male.length(); i++) {
+            if ("aeiouy".indexOf(male.charAt(i)) >= 0) {
+                samogloski++;
+            }
+        }
+        System.out.println("Liczba samogłosek: " + samogloski);
+
+        String odwrocony = "";
+        for (int i = 0; i < tekst.length(); i++) {
+            odwrocony = tekst.charAt(i) + odwrocony;
+        }
+        System.out.println("Od końca: " + odwrocony);
+
+        if (tekst.equals(odwrocony)) {
+            System.out.println("To jest palindrom");
+        } else {
+            System.out.println("To nie jest palindrom");
+        }
+    }
+}`,
+        cpp: `#include <iostream>
+#include <string>
+#include <cctype>
+using namespace std;
+
+int main() {
+    string tekst;
+    cout << "Podaj słowo: ";
+    cin >> tekst;
+
+    cout << "Długość: " << tekst.length() << endl;
+    cout << "Pierwsza litera: " << tekst[0] << endl;
+
+    string wielkie = "";
+    for (char znak : tekst) {
+        wielkie += (char)toupper(znak);
+    }
+    cout << "Wielkimi literami: " << wielkie << endl;
+
+    int samogloski = 0;
+    string zbior = "aeiouy";
+    for (char znak : tekst) {
+        if (zbior.find((char)tolower(znak)) != string::npos) {
+            samogloski++;
+        }
+    }
+    cout << "Liczba samogłosek: " << samogloski << endl;
+
+    string odwrocony = "";
+    for (char znak : tekst) {
+        odwrocony = znak + odwrocony;
+    }
+    cout << "Od końca: " << odwrocony << endl;
+
+    if (tekst == odwrocony) {
+        cout << "To jest palindrom" << endl;
+    } else {
+        cout << "To nie jest palindrom" << endl;
+    }
+    return 0;
+}`
+      }
     }
   ],
   cards: [
@@ -1026,6 +1176,141 @@ int main() {
         zwierzeta[i]->przedstaw();
         delete zwierzeta[i];
     }
+    return 0;
+}`
+      }
+    },
+    {
+      id: "obi-4", t: "Liczby pseudolosowe — klasa Kość", random: true,
+      pts: [
+        "W arkuszach często trzeba coś **wylosować**: rzut kością, wypełnienie tablicy liczbami z zakresu, losowanie zestawu liczb.",
+        "Python: `import random`, potem `random.randint(1, 6)` — **obie granice wchodzą** do zakresu.",
+        "C#: `Random generator = new Random();`, potem `generator.Next(1, 7)` — **górna granica nie wchodzi**, więc dla kości podajesz 7.",
+        "Java: `Random generator = new Random();` (import `java.util.Random`), potem `generator.nextInt(6) + 1` — `nextInt(6)` daje 0–5.",
+        "C++: `rand() % 6 + 1` po jednorazowym `srand(time(0));` na początku programu (nagłówki `<cstdlib>` i `<ctime>`). Bez `srand` wyniki są przy każdym uruchomieniu takie same.",
+        "Generator twórz **raz** (jako pole klasy), a nie przy każdym losowaniu.",
+        "Wyniku losowania nie da się przewidzieć, więc w testach sprawdza się **zakres** (czy wynik jest od 1 do liczby ścian), a nie konkretną wartość."
+      ],
+      code: {
+        py: `import random
+
+
+class Kosc:
+    def __init__(self, liczba_scian):
+        self.liczba_scian = liczba_scian
+        self.wynik = 0
+
+    def rzuc(self):
+        self.wynik = random.randint(1, self.liczba_scian)
+        return self.wynik
+
+
+kosc = Kosc(6)
+suma = 0
+for numer in range(1, 6):
+    wynik = kosc.rzuc()
+    print("Rzut", numer, "wynik:", wynik)
+    suma += wynik
+
+print("Suma oczek:", suma)`,
+        cs: `using System;
+
+class Kosc
+{
+    private Random generator = new Random();
+    public int LiczbaScian;
+    public int Wynik = 0;
+
+    public Kosc(int liczbaScian)
+    {
+        LiczbaScian = liczbaScian;
+    }
+
+    public int Rzuc()
+    {
+        Wynik = generator.Next(1, LiczbaScian + 1);
+        return Wynik;
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Kosc kosc = new Kosc(6);
+        int suma = 0;
+        for (int numer = 1; numer <= 5; numer++)
+        {
+            int wynik = kosc.Rzuc();
+            Console.WriteLine("Rzut " + numer + " wynik: " + wynik);
+            suma += wynik;
+        }
+
+        Console.WriteLine("Suma oczek: " + suma);
+    }
+}`,
+        java: `import java.util.Random;
+
+class Kosc {
+    private Random generator = new Random();
+    int liczbaScian;
+    int wynik = 0;
+
+    Kosc(int liczbaScian) {
+        this.liczbaScian = liczbaScian;
+    }
+
+    int rzuc() {
+        wynik = generator.nextInt(liczbaScian) + 1;
+        return wynik;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Kosc kosc = new Kosc(6);
+        int suma = 0;
+        for (int numer = 1; numer <= 5; numer++) {
+            int wynik = kosc.rzuc();
+            System.out.println("Rzut " + numer + " wynik: " + wynik);
+            suma += wynik;
+        }
+
+        System.out.println("Suma oczek: " + suma);
+    }
+}`,
+        cpp: `#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+class Kosc {
+public:
+    int liczbaScian;
+    int wynik = 0;
+
+    Kosc(int liczbaScian) {
+        this->liczbaScian = liczbaScian;
+    }
+
+    int rzuc() {
+        wynik = rand() % liczbaScian + 1;
+        return wynik;
+    }
+};
+
+int main() {
+    srand(time(0));             // uruchomienie generatora — tylko raz
+
+    Kosc kosc(6);
+    int suma = 0;
+    for (int numer = 1; numer <= 5; numer++) {
+        int wynik = kosc.rzuc();
+        cout << "Rzut " << numer << " wynik: " << wynik << endl;
+        suma += wynik;
+    }
+
+    cout << "Suma oczek: " << suma << endl;
     return 0;
 }`
       }
@@ -2589,9 +2874,11 @@ const LESSON_TASKS = {
   "kon-2": "Wczytaj liczbę n i wypisz wszystkie liczby od 1 do n podzielne przez 3. Potem wypisz tabliczkę mnożenia n × n (pętla w pętli).",
   "kon-3": "Wczytaj z klawiatury 5 liczb do tablicy. Wypisz je w odwrotnej kolejności, a potem najmniejszą z nich i jej indeks.",
   "kon-4": "Napisz funkcję zwracającą sumę cyfr liczby oraz funkcję sprawdzającą, czy napis jest palindromem. Program główny ma je tylko wywołać i wypisać wyniki.",
+  "kon-5": "Wczytaj zdanie i policz, ile razy występuje w nim litera podana przez użytkownika. Potem wypisz zdanie bez spacji.",
   "obi-1": "Napisz klasę `Uczen` z polami imię i tablica ocen, konstruktorem oraz metodą zwracającą średnią ocen. Utwórz dwóch uczniów i wypisz ich średnie.",
   "obi-2": "Dodaj do klasy `Uczen` prywatne pole `id` nadawane automatycznie z pola statycznego (pierwszy uczeń 1, drugi 2…) i publiczną metodę, która je zwraca.",
   "obi-3": "Napisz klasę bazową `Figura` z metodą `pole()` oraz klasy pochodne `Kolo` i `Kwadrat`, które ją nadpisują. Wypisz pola figur zapisanych w jednej tablicy.",
+  "obi-4": "Dodaj do klasy `Kosc` metodę zwracającą sumę wszystkich dotychczasowych rzutów. Rzuć kością 100 razy i policz, ile razy wypadła szóstka.",
   "alg-1": "Zmień sortowanie bąbelkowe na malejące i dodaj licznik zamian. Sprawdź, ile zamian jest potrzebnych dla tablicy już posortowanej, a ile dla odwróconej.",
   "alg-2": "Przerób sortowanie przez wybieranie na rosnące — z funkcją szukającą indeksu elementu **najmniejszego**. Tablicę 10 liczb wczytaj z klawiatury.",
   "alg-3": "Wczytaj n z klawiatury i wypisz, ile jest liczb pierwszych nie większych od n. Sprawdź wynik: do 100 jest ich 25.",
@@ -3147,4 +3434,27 @@ const CONFIG = {
     ]
   },
   outro: { h: "Co dalej: prawdziwe arkusze", html: "<p>Najlepszym materiałem są arkusze praktyczne INF.04 z poprzednich sesji razem z zasadami oceniania — publikuje je Centralna Komisja Egzaminacyjna (<a href=\"https://cke.gov.pl\" target=\"_blank\" rel=\"noopener\">cke.gov.pl</a>, dział egzaminów zawodowych). Zrób co najmniej po jednym z aplikacją desktopową, webową i z testami jednostkowymi — na czas, a potem policz punkty według zasad oceniania.</p>" }
+};
+
+/* =========================================================================
+   OCZEKIWANY WYNIK W KONSOLI — wygenerowany przez uruchomienie przykładów
+   (identyczny we wszystkich czterech językach; dane wpisane z klawiatury
+   pochodzą z pola stdin lekcji)
+========================================================================= */
+const LESSON_OUTPUT = {
+  "kon-1": "Podaj imię: Ola\nPodaj wiek: 17\nWitaj, Ola!\nZa rok będziesz mieć 18 lat.\nIloraz całkowity: 3\nReszta z dzielenia: 2",
+  "kon-2": "Podaj liczbę: 5\nLiczba 5 jest nieparzysta\nSuma liczb od 1 do 5 wynosi 15\nOdliczanie: 5\nOdliczanie: 4\nOdliczanie: 3\nOdliczanie: 2\nOdliczanie: 1",
+  "kon-3": "Liczba elementów: 5\nPierwszy: 7 ostatni: 5\nSuma: 27\nNajwiększa: 9\nImię: Ala\nImię: Olek",
+  "kon-4": "Liczba pierwsza: 2\nLiczba pierwsza: 3\nLiczba pierwsza: 5\nLiczba pierwsza: 7\nLiczba pierwsza: 11\nLiczba pierwsza: 13\nLiczba pierwsza: 17\nLiczba pierwsza: 19\n5! = 120",
+  "kon-5": "Podaj słowo: Programowanie\nDługość: 13\nPierwsza litera: P\nWielkimi literami: PROGRAMOWANIE\nLiczba samogłosek: 6\nOd końca: einawomargorP\nTo nie jest palindrom",
+  "obi-1": "Pole p1: 12\nObwód p1: 14\nPole p2: 25",
+  "obi-2": "Brak środków\nSaldo: 70\nLiczba kont: 2",
+  "obi-3": "Reks mówi: Hau!\nMruczek mówi: Miau!",
+  "obi-4": "Rzut 1 wynik: 5\nRzut 2 wynik: 1\nRzut 3 wynik: 2\nRzut 4 wynik: 1\nRzut 5 wynik: 1\nSuma oczek: 10",
+  "alg-1": "Przed: 64 25 12 22 11 90 5 37\nPo: 5 11 12 22 25 37 64 90",
+  "alg-2": "Posortowane malejąco: 90 64 37 25 22 12 11 5",
+  "alg-3": "Liczby pierwsze do 50: 2 3 5 7 11 13 17 19 23 29 31 37 41 43 47",
+  "alg-4": "Podaj a: 48\nPodaj b: 18\nNWD(48, 18) = 6\nNWW = 144",
+  "alg-5": "Podaj tekst: ala ma kota\nPodaj klucz: 3\nZaszyfrowane: dod pd nrwd\nOdszyfrowane: ala ma kota",
+  "alg-6": "Podaj szukaną liczbę: 23\nZnaleziono na pozycji o indeksie 4"
 };

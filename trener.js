@@ -187,12 +187,41 @@ function renderPlan() {
       </section>`;
     }).join("")}
 
+    <details class="backup"><summary>Kopia postępu — przenoszenie na inny komputer lub telefon</summary>
+      <p class="small muted" style="margin:.5rem 0">Postęp jest zapisany tylko w tej przeglądarce. Skopiuj poniższy kod i wklej go w tym samym miejscu na drugim urządzeniu (np. wysyłając go sobie w wiadomości).</p>
+      <textarea id="backupText" class="backup-text" spellcheck="false" aria-label="Kod kopii postępu"></textarea>
+      <div class="btn-row" style="margin-top:.5rem">
+        <button class="btn btn-secondary btn-sm" id="backupCopy" type="button">Kopiuj kod</button>
+        <button class="btn btn-secondary btn-sm" id="backupLoad" type="button">Wczytaj wklejony kod</button>
+        <span class="small" id="backupMsg"></span>
+      </div>
+    </details>
     <p class="small muted" style="text-align:center">Postęp zapisuje się w tej przeglądarce. <button class="small" id="resetAll" type="button" style="color:var(--danger);text-decoration:underline">Wyzeruj postęp</button></p>`;
 
   $("#examDate").onchange = e => { S.examDate = e.target.value; S.planStart = S.examDate ? today() : ""; save(); render(); };
   if ($("#replan")) $("#replan").onclick = () => { S.planStart = today(); save(); render(); };
   view.querySelectorAll("[data-todo]").forEach(b => b.onclick = () => todo[+b.dataset.todo].act());
   view.querySelectorAll("[data-task]").forEach(b => b.onclick = () => openTask(stageTasks(STAGES[+b.dataset.stage])[+b.dataset.task]));
+  const bt = $("#backupText"), bm = $("#backupMsg");
+  bt.value = JSON.stringify(S);
+  $("#backupCopy").onclick = () => {
+    bt.select();
+    const ok = t => { bm.textContent = t; };
+    try { navigator.clipboard.writeText(bt.value).then(() => ok("Skopiowano ✓"), () => ok("Kod jest zaznaczony — skopiuj go ręcznie (Ctrl+C)")); } catch (e) { ok("Kod jest zaznaczony — skopiuj go ręcznie (Ctrl+C)"); }
+  };
+  $("#backupLoad").onclick = () => {
+    let data = null;
+    try { data = JSON.parse(bt.value); } catch (e) {}
+    const isMap = x => x && typeof x === "object" && !Array.isArray(x);
+    if (!isMap(data) || !isMap(data.done) || !isMap(data.cards) || !isMap(data.quiz)) { bm.textContent = "To nie jest poprawny kod kopii — wklej go w całości."; return; }
+    S = Object.assign(fresh(), data);
+    if (!ALL_LESSONS.some(l => l.id === S.lesson)) S.lesson = ALL_LESSONS[0].id;
+    save();
+    if (CONFIG.langs) { if (!CONFIG.langs.some(l => l.id === S.lang)) S.lang = CONFIG.langs[0].id; $("#langSel").value = S.lang; }
+    render();
+    $("#backupMsg").textContent = "Wczytano postęp ✓";
+    document.querySelector(".backup").open = true;
+  };
   let armed = false;
   $("#resetAll").onclick = e => {
     if (!armed) { armed = true; e.target.textContent = "Kliknij ponownie, aby potwierdzić wyzerowanie"; return; }
@@ -207,6 +236,7 @@ function renderLessons() {
   const idx = Math.max(0, ALL_LESSONS.findIndex(l => l.id === S.lesson));
   const L = ALL_LESSONS[idx], next = ALL_LESSONS[idx + 1], prev = ALL_LESSONS[idx - 1], done = !!S.done["L:" + L.id];
   const multi = typeof L.code !== "string";
+  const expected = typeof LESSON_OUTPUT !== "undefined" ? LESSON_OUTPUT[L.id] : "";
   const lang = multi ? CONFIG.langs.find(l => l.id === S.lang).name : (L.mod.codeLang || "kod");
 
   view.innerHTML = `
@@ -227,7 +257,7 @@ function renderLessons() {
             <div class="editor"><textarea id="code" spellcheck="false" aria-label="Edytor kodu"></textarea><iframe id="preview" sandbox="allow-scripts" title="Podgląd"></iframe></div>
             <div class="btn-row" style="margin-top:.6rem"><button class="btn btn-secondary btn-sm" id="resetCode" type="button">↺ Przywróć przykład</button></div>`
           : `${multi ? langChips() : ""}<pre><code id="codeStatic"></code></pre>
-            ${L.stdin ? `<p class="small">Przykładowe dane do wpisania po uruchomieniu: <code>${esc(L.stdin.trim().split("\n").join("  ⏎  "))}</code></p>` : ""}
+            ${expected ? `<p class="small" style="margin-top:.8rem"><strong>Tak powinna wyglądać konsola po uruchomieniu</strong>${L.stdin ? " (dane wpisane z klawiatury: <code>" + esc(L.stdin.trim().split("\n").join("</code>, <code>")) + "</code>)" : ""}${L.random ? " — liczby są losowe, u Ciebie będą inne" : ""}:</p><pre class="console"><code>${esc(expected)}</code></pre>` : ""}
             <p class="small muted">${fmt(L.note || L.mod.codeNote || "")}</p>`}
         </section>
         <section class="card" style="border-left:4px solid var(--warning)">

@@ -159,3 +159,6 @@ summary { cursor: pointer; font-weight: 600; }
 }
 .lang-select { font: inherit; font-size: .87rem; font-weight: 600; padding: .3rem .5rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background: var(--bg-subtle); color: var(--text-main); }
 .top-actions { flex-wrap: wrap; }
+pre.console { background: #0c0c0c; color: #d4d4d4; border: 1px solid #333; }
+.backup { margin-bottom: 1rem; }
+.backup-text { width: 100%; min-height: 90px; font-family: var(--font-mono); font-size: .78rem; padding: .6rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background: var(--bg-card); color: var(--text-main); resize: vertical; }
