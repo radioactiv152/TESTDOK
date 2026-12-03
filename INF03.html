@@ -1,0 +1,2195 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Symulator Egzaminu INF.03 (2025/2026)</title>
+    <style>
+        /* === ZMIENNE KOLORYSTYCZNE I DESIGN TOKENS === */
+        :root {
+            --bg-body: #f1f5f9;
+            --bg-card: #ffffff;
+            --bg-subtle: #f8fafc;
+            --bg-hover: #e2e8f0;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border-color: #cbd5e1;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --primary-soft: #eff6ff;
+            --success: #16a34a;
+            --success-soft: #dcfce7;
+            --success-text: #166534;
+            --danger: #dc2626;
+            --danger-soft: #fee2e2;
+            --danger-text: #991b1b;
+            --warning: #d97706;
+            --warning-soft: #fef3c7;
+            --code-bg: #1e293b;
+            --code-text: #f8fafc;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+        }
+
+        [data-theme="dark"] {
+            --bg-body: #0b1120;
+            --bg-card: #1e293b;
+            --bg-subtle: #0f172a;
+            --bg-hover: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --primary: #3b82f6;
+            --primary-hover: #60a5fa;
+            --primary-soft: rgba(59, 130, 246, 0.15);
+            --success: #22c55e;
+            --success-soft: rgba(34, 197, 94, 0.15);
+            --success-text: #86efac;
+            --danger: #ef4444;
+            --danger-soft: rgba(239, 68, 68, 0.15);
+            --danger-text: #fca5a5;
+            --warning: #f59e0b;
+            --warning-soft: rgba(245, 158, 11, 0.15);
+            --code-bg: #090d16;
+            --code-text: #e2e8f0;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+        }
+
+        /* === RESET I PODSTAWY === */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+            color: inherit;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* === GÓRNY PASEK NAWIGACJI === */
+        .topbar {
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .topbar-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.85rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            font-weight: 800;
+            font-size: 1.15rem;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-badge {
+            background: var(--primary);
+            color: #fff;
+            padding: 0.2rem 0.55rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .theme-toggle {
+            padding: 0.45rem 0.75rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-subtle);
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: background 0.15s;
+        }
+
+        .theme-toggle:hover {
+            background-color: var(--bg-hover);
+        }
+
+        /* === KONTENER GŁÓWNY === */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem 1.25rem 3rem;
+        }
+
+        /* === EKRAN STARTOWY === */
+        .start-card {
+            max-width: 780px;
+            margin: 1.5rem auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 2.25rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .start-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .start-header h1 {
+            font-size: 1.9rem;
+            line-height: 1.25;
+            margin-bottom: 0.6rem;
+        }
+
+        .start-header p {
+            color: var(--text-muted);
+            font-size: 1.02rem;
+        }
+
+        .mode-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .mode-card {
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 1.35rem;
+            background: var(--bg-subtle);
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            position: relative;
+        }
+
+        .mode-card:hover {
+            border-color: var(--primary);
+        }
+
+        .mode-card.selected {
+            border-color: var(--primary);
+            background: var(--primary-soft);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .mode-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .mode-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .options-box {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 1rem 1.25rem;
+            margin-bottom: 1.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            font-weight: 600;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .checkbox-label input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .stats-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-bottom: 1.75rem;
+        }
+
+        .pill {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        /* === PRZYCISKI === */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.4rem;
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: all 0.15s;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--bg-hover);
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+            color: #ffffff;
+        }
+
+        .btn-danger:hover {
+            filter: brightness(0.9);
+        }
+
+        .btn-warning {
+            background-color: var(--warning-soft);
+            color: var(--warning);
+            border: 1px solid var(--warning);
+        }
+
+        .btn-lg {
+            width: 100%;
+            padding: 0.95rem 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        /* === PASEK STATUSU EGZAMINU === */
+        .exam-status-bar {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 0.9rem 1.25rem;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .progress-wrapper {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 0.35rem;
+        }
+
+        .progress-track {
+            height: 8px;
+            background: var(--bg-hover);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 999px;
+            transition: width 0.25s ease;
+        }
+
+        .timer-badge {
+            font-family: var(--font-mono);
+            font-size: 1.1rem;
+            font-weight: 700;
+            padding: 0.4rem 0.85rem;
+            border-radius: var(--radius-sm);
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .timer-badge.low-time {
+            background: var(--danger-soft);
+            color: var(--danger);
+            border-color: var(--danger);
+        }
+
+        /* === UKŁAD EKRANU PYTANIA === */
+        .exam-layout {
+            display: grid;
+            grid-template-columns: 1fr 290px;
+            gap: 1.25rem;
+            align-items: start;
+        }
+
+        @media (max-width: 920px) {
+            .exam-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* === KARTA PYTANIA === */
+        .question-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 1.75rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .question-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.15rem;
+        }
+
+        .badges-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .badge {
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .badge-cat {
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+
+        .badge-session {
+            background: var(--bg-subtle);
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+        }
+
+        .question-text {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+            line-height: 1.5;
+        }
+
+        /* === BLOK KODU === */
+        .code-block {
+            background-color: var(--code-bg);
+            color: var(--code-text);
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            line-height: 1.55;
+            padding: 1rem 1.2rem;
+            border-radius: var(--radius-sm);
+            overflow-x: auto;
+            margin-bottom: 1.35rem;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            white-space: pre;
+        }
+
+        /* === ODPOWIEDZI === */
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .option-btn {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.9rem;
+            width: 100%;
+            text-align: left;
+            padding: 0.95rem 1.1rem;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            background: var(--bg-subtle);
+            transition: all 0.15s;
+            font-size: 0.98rem;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: var(--primary-soft);
+        }
+
+        .option-letter {
+            flex-shrink: 0;
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.88rem;
+        }
+
+        .option-btn.selected {
+            border-color: var(--primary);
+            background: var(--primary-soft);
+        }
+
+        .option-btn.selected .option-letter {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .option-btn.correct {
+            border-color: var(--success);
+            background: var(--success-soft);
+            color: var(--text-main);
+        }
+
+        .option-btn.correct .option-letter {
+            background: var(--success);
+            color: #fff;
+            border-color: var(--success);
+        }
+
+        .option-btn.wrong {
+            border-color: var(--danger);
+            background: var(--danger-soft);
+            color: var(--text-main);
+        }
+
+        .option-btn.wrong .option-letter {
+            background: var(--danger);
+            color: #fff;
+            border-color: var(--danger);
+        }
+
+        /* === WYJAŚNIENIE (TRYB NAUKI) === */
+        .explanation-box {
+            background: var(--bg-subtle);
+            border-left: 4px solid var(--primary);
+            padding: 1rem 1.2rem;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            margin-bottom: 1.5rem;
+            font-size: 0.94rem;
+        }
+
+        .explanation-box strong {
+            display: block;
+            margin-bottom: 0.25rem;
+            color: var(--primary);
+        }
+
+        /* === NAWIGACJA POD PYTANIEM === */
+        .question-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .shortcuts-hint {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 0.85rem;
+            text-align: center;
+        }
+
+        /* === PANEL NAWIGACJI 1-40 === */
+        .nav-panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 1.25rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-panel h3 {
+            font-size: 0.95rem;
+            margin-bottom: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.4rem;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 920px) {
+            .nav-grid {
+                grid-template-columns: repeat(10, 1fr);
+            }
+        }
+
+        @media (max-width: 520px) {
+            .nav-grid {
+                grid-template-columns: repeat(8, 1fr);
+            }
+        }
+
+        .nav-cell {
+            height: 36px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-subtle);
+            font-size: 0.82rem;
+            font-weight: 700;
+            position: relative;
+            transition: all 0.12s;
+        }
+
+        .nav-cell:hover {
+            border-color: var(--primary);
+        }
+
+        .nav-cell.current {
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+        }
+
+        .nav-cell.answered {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .nav-cell.correct {
+            background: var(--success);
+            color: #fff;
+            border-color: var(--success);
+        }
+
+        .nav-cell.wrong {
+            background: var(--danger);
+            color: #fff;
+            border-color: var(--danger);
+        }
+
+        .nav-cell.flagged::after {
+            content: "";
+            position: absolute;
+            top: 3px;
+            right: 3px;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--warning);
+            box-shadow: 0 0 0 1px #fff;
+        }
+
+        .nav-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 3px;
+            display: inline-block;
+        }
+
+        /* === EKRAN WYNIKÓW === */
+        .results-header {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .result-status {
+            display: inline-block;
+            padding: 0.45rem 1.2rem;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 1rem;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+        }
+
+        .result-status.passed {
+            background: var(--success-soft);
+            color: var(--success-text);
+            border: 1px solid var(--success);
+        }
+
+        .result-status.failed {
+            background: var(--danger-soft);
+            color: var(--danger-text);
+            border: 1px solid var(--danger);
+        }
+
+        .result-score-big {
+            font-size: 3rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 0.4rem;
+        }
+
+        .result-sub {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .categories-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .categories-card h2 {
+            font-size: 1.15rem;
+            margin-bottom: 1rem;
+        }
+
+        .cat-row {
+            margin-bottom: 0.9rem;
+        }
+
+        .cat-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .cat-row-head {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .review-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 0.95rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .review-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 1.35rem;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .review-item.is-correct {
+            border-left: 5px solid var(--success);
+        }
+
+        .review-item.is-wrong {
+            border-left: 5px solid var(--danger);
+        }
+
+        .review-answers {
+            margin-top: 0.85rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            font-size: 0.92rem;
+        }
+
+        .ans-line {
+            padding: 0.45rem 0.75rem;
+            border-radius: 6px;
+        }
+
+        .ans-line.user-wrong {
+            background: var(--danger-soft);
+            color: var(--danger-text);
+        }
+
+        .ans-line.correct-ans {
+            background: var(--success-soft);
+            color: var(--success-text);
+            font-weight: 600;
+        }
+
+        /* === MODAL POTWIERDZENIA === */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            z-index: 100;
+        }
+
+        .modal-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            max-width: 440px;
+            width: 100%;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .modal-box h3 {
+            font-size: 1.15rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .modal-box p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.35rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.75rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- GÓRNY PASEK -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand">
+                <span class="brand-badge">INF.03</span>
+                <span>Symulator Egzaminu 2025/2026</span>
+            </div>
+            <div class="topbar-actions">
+                <button id="themeToggleBtn" class="theme-toggle" type="button" aria-label="Przełącz motyw">
+                    <span id="themeIcon">🌙</span>
+                    <span id="themeLabel">Tryb ciemny</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- 1. EKRAN STARTOWY -->
+        <section id="startScreen" class="start-card">
+            <div class="start-header">
+                <h1>Egzamin Pisemny INF.03</h1>
+                <p>Tworzenie i administrowanie stronami i aplikacjami internetowymi oraz bazami danych.<br>Baza 40 pytań w stylu arkuszy CKE (sesje 2025 i 2026).</p>
+            </div>
+
+            <div class="stats-pills">
+                <span class="pill">SQL / Bazy danych (10)</span>
+                <span class="pill">PHP (8)</span>
+                <span class="pill">HTML5 (7)</span>
+                <span class="pill">CSS3 (7)</span>
+                <span class="pill">JavaScript (5)</span>
+                <span class="pill">Grafika i Narzędzia (3)</span>
+            </div>
+
+            <div class="mode-grid">
+                <button type="button" class="mode-card selected" data-mode="exam" id="modeExamBtn">
+                    <div class="mode-title">⏱️ Tryb Egzaminu</div>
+                    <div class="mode-desc">40 pytań, limit czasu 60 minut, próg zdawalności 50% (20 pkt). Wyniki i wyjaśnienia dopiero po zakończeniu.</div>
+                </button>
+                <button type="button" class="mode-card" data-mode="study" id="modeStudyBtn">
+                    <div class="mode-title">📖 Tryb Nauki</div>
+                    <div class="mode-desc">Natychmiastowe sprawdzanie odpowiedzi oraz merytoryczne wyjaśnienia po każdym kliknięciu. Bez presji czasu.</div>
+                </button>
+            </div>
+
+            <div class="options-box">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="shuffleCheckbox">
+                    <span>Losuj kolejność pytań przed rozpoczęciem</span>
+                </label>
+                <span style="font-size: 0.85rem; color: var(--text-muted);">Próg zdawalności CKE: 50%</span>
+            </div>
+
+            <button type="button" id="startTestBtn" class="btn btn-primary btn-lg">
+                Rozpocznij test (40 pytań) →
+            </button>
+        </section>
+
+        <!-- 2. EKRAN ROZWIĄZYWANIA TESTU -->
+        <section id="examScreen" class="hidden">
+            <div class="exam-status-bar">
+                <div class="progress-wrapper">
+                    <div class="progress-meta">
+                        <span id="questionCounter">Pytanie 1 / 40</span>
+                        <span id="answeredCounter">Udzielono odpowiedzi: 0 / 40</span>
+                    </div>
+                    <div class="progress-track">
+                        <div id="progressFill" class="progress-fill" style="width: 2.5%;"></div>
+                    </div>
+                </div>
+                <div id="timerBadge" class="timer-badge">
+                    <span>⏱️</span>
+                    <span id="timerText">60:00</span>
+                </div>
+                <button type="button" id="finishTestBtn" class="btn btn-danger">Zakończ test</button>
+            </div>
+
+            <div class="exam-layout">
+                <!-- KARTA PYTANIA -->
+                <div class="question-card">
+                    <div class="question-meta">
+                        <div class="badges-group">
+                            <span id="qCategory" class="badge badge-cat">Kategoria</span>
+                            <span id="qSession" class="badge badge-session">Styl CKE 2025/2026</span>
+                        </div>
+                        <button type="button" id="flagBtn" class="btn btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">
+                            🚩 Oznacz do sprawdzenia
+                        </button>
+                    </div>
+
+                    <div id="qText" class="question-text">Treść pytania...</div>
+                    <pre id="qCode" class="code-block hidden"><code></code></pre>
+
+                    <div id="optionsList" class="options-list"></div>
+
+                    <div id="studyExplanation" class="explanation-box hidden">
+                        <strong>Wyjaśnienie:</strong>
+                        <span id="studyExplanationText"></span>
+                    </div>
+
+                    <div class="question-footer">
+                        <button type="button" id="prevBtn" class="btn btn-secondary">← Poprzednie</button>
+                        <button type="button" id="nextBtn" class="btn btn-primary">Następne →</button>
+                    </div>
+
+                    <div class="shortcuts-hint">
+                        Skróty klawiszowe: <strong>A, B, C, D</strong> – wybór odpowiedzi | <strong>← / →</strong> – nawigacja | <strong>F</strong> – flaga
+                    </div>
+                </div>
+
+                <!-- PANEL NAWIGACJI 1-40 -->
+                <aside class="nav-panel">
+                    <h3>
+                        <span>Nawigacja pytań</span>
+                        <span id="flaggedCount" style="font-size: 0.8rem; color: var(--warning);">🚩 0</span>
+                    </h3>
+                    <div id="navGrid" class="nav-grid"></div>
+                    <div class="nav-legend">
+                        <div class="legend-item"><span class="legend-dot" style="background: var(--primary);"></span> Odpowiedziane</div>
+                        <div class="legend-item"><span class="legend-dot" style="background: var(--warning);"></span> Oflagowane</div>
+                        <div class="legend-item"><span class="legend-dot" style="border: 2px solid var(--primary);"></span> Aktualne</div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- 3. EKRAN WYNIKÓW -->
+        <section id="resultsScreen" class="hidden">
+            <div class="results-header">
+                <div id="resultStatusBadge" class="result-status passed">EGZAMIN ZDANY</div>
+                <div id="resultScoreBig" class="result-score-big">32 / 40 (80%)</div>
+                <div id="resultTimeInfo" class="result-sub">Czas rozwiązania: 14:25 | Próg zdawalności: 50% (20 pkt)</div>
+                <button type="button" id="restartBtn" class="btn btn-primary">🔄 Rozwiąż ponownie</button>
+            </div>
+
+            <div class="categories-card">
+                <h2>Wyniki według działów tematycznych</h2>
+                <div id="categoryBreakdown"></div>
+            </div>
+
+            <div class="review-controls">
+                <h2>Przegląd wszystkich pytań (40)</h2>
+                <div class="filter-tabs">
+                    <button type="button" class="filter-btn active" data-filter="all">Wszystkie (40)</button>
+                    <button type="button" class="filter-btn" data-filter="wrong">Tylko błędne</button>
+                    <button type="button" class="filter-btn" data-filter="correct">Poprawne</button>
+                </div>
+            </div>
+
+            <div id="reviewList"></div>
+        </section>
+
+    </main>
+
+    <!-- MODAL POTWIERDZENIA ZAKOŃCZENIA -->
+    <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="modal-box">
+            <h3>Zakończyć test?</h3>
+            <p id="confirmModalText">Czy na pewno chcesz zakończyć egzamin i przejść do podsumowania wyników?</p>
+            <div class="modal-actions">
+                <button type="button" id="cancelFinishBtn" class="btn btn-secondary">Wróć do testu</button>
+                <button type="button" id="confirmFinishBtn" class="btn btn-danger">Tak, zakończ</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================================
+           BAZA 40 PYTAŃ EGZAMINACYJNYCH INF.03 (STYL CKE 2025 / 2026)
+           Rozkład: SQL (10), PHP (8), HTML5 (7), CSS3 (7), JS (5), Grafika/Narzędzia (3)
+        ========================================================================= */
+        const QUESTIONS_DB = [
+            // --- 1. SQL / BAZY DANYCH (10 pytań) ---
+            {
+                id: 1,
+                category: "SQL / Bazy danych",
+                session: "Styl CKE 2025/2026",
+                question: "Które zapytanie SQL poprawnie zwróci nazwy kategorii oraz liczbę produktów w każdej z nich, ale tylko dla kategorii zawierających więcej niż 5 produktów?",
+                code: "Tabela: produkty (id, nazwa, kategoria, cena)",
+                options: [
+                    "SELECT kategoria, COUNT(*) FROM produkty WHERE COUNT(*) > 5 GROUP BY kategoria;",
+                    "SELECT kategoria, COUNT(*) FROM produkty GROUP BY kategoria HAVING COUNT(*) > 5;",
+                    "SELECT kategoria, SUM(id) FROM produkty GROUP BY kategoria HAVING SUM(id) > 5;",
+                    "SELECT kategoria, COUNT(*) FROM produkty HAVING COUNT(*) > 5 ORDER BY kategoria;"
+                ],
+                correct: 1,
+                explanation: "Klauzula WHERE filtruje wiersze przed grupowaniem i nie może używać funkcji agregujących. Do filtrowania grup po użyciu GROUP BY służy klauzula HAVING."
+            },
+            {
+                id: 2,
+                category: "SQL / Bazy danych",
+                session: "Styl CKE 2025/2026",
+                question: "Jakie działanie wykona poniższe polecenie języka SQL w systemie MySQL / MariaDB?",
+                code: "CREATE USER 'egzamin'@'localhost' IDENTIFIED BY 'Inf03#2026';\nGRANT SELECT, INSERT ON sklep.* TO 'egzamin'@'localhost';",
+                options: [
+                    "Utworzy użytkownika egzamin i nada mu pełne uprawnienia administracyjne do wszystkich baz.",
+                    "Utworzy użytkownika egzamin i nada mu prawo do odczytu i dodawania rekordów we wszystkich tabelach bazy sklep.",
+                    "Utworzy bazę danych sklep oraz tabelę egzamin z kolumnami SELECT i INSERT.",
+                    "Zmieni hasło istniejącego użytkownika i odbierze mu prawo do usuwania danych."
+                ],
+                correct: 1,
+                explanation: "CREATE USER tworzy konto użytkownika, a GRANT SELECT, INSERT ON sklep.* nadaje mu uprawnienia do odczytu (SELECT) oraz wstawiania danych (INSERT) dla wszystkich tabel w bazie 'sklep'."
+            },
+            {
+                id: 3,
+                category: "SQL / Bazy danych",
+                session: "Styl CKE 2025/2026",
+                question: "Czym różni się złączenie LEFT JOIN od INNER JOIN w języku SQL?",
+                code: null,
+                options: [
+                    "LEFT JOIN zwraca wszystkie wiersze z lewej tabeli oraz pasujące wiersze z prawej tabeli (lub NULL, gdy brak dopasowania).",
+                    "LEFT JOIN zwraca wyłącznie te wiersze, które nie mają dopasowania w prawej tabeli.",
+                    "INNER JOIN sortuje wyniki rosnąco, a LEFT JOIN malejąco.",
+                    "LEFT JOIN może łączyć maksymalnie dwie tabele, natomiast INNER JOIN dowolną liczbę."
+                ],
+                correct: 0,
+                explanation: "INNER JOIN zwraca tylko część wspólną (pasujące rekordy z obu tabel). LEFT JOIN zachowuje wszystkie rekordy z lewej tabeli, uzupełniając brakujące dane z prawej wartościami NULL."
+            },
+            {
+                id: 4,
+                category: "SQL / Bazy danych",
+                session: "Styl CKE 2025/2026",
+                question: "Które polecenie SQL służy do dodania nowej kolumny 'email' typu VARCHAR(100) do istniejącej tabeli 'klienci'?",
+                code: null,
+                options: [
+                    "UPDATE TABLE klienci ADD email VARCHAR(100);",
+                    "MODIFY TABLE klienci INSERT COLUMN email VARCHAR(100);",
+                    "ALTER TABLE klienci ADD COLUMN email VARCHAR(100);",
+                    "INSERT INTO klienci COLUMN email VARCHAR(100);"
+                ],
+                correct: 2,
+                explanation: "Do modyfikacji struktury istniejącej tabeli (dodawanie, usuwanie, zmiana kolumn) służy polecenie DDL: ALTER TABLE."
+            },
+            {
+                id: 5,
+                category: "SQL / Bazy danych",
+                session: "Styl CKE 2025/2026",
+                question: "Który typ danych w MySQL jest najbardziej odpowiedni do przechowywania dokładnych kwot pieniężnych (np. cena produktu z dokładnością do groszy)?",
+                code: null,
+                options: [
+                    "FLOAT",
+                    "DECIMAL(10, 2)",
+                    "INT(10)",
+                    "VARCHAR(10)"
+                ],
+                correct: 1,
+                explanation: "Typ DECIMAL (stałoprzecinkowy) gwarantuje dokładność obliczeń finansowych, w przeciwieństwie do typów zmiennoprzecinkowych (FLOAT/DOUBLE), które mogą generować błędy zaokrągleń."
+            },
+            {
+                id: 6,
+                category: "SQL / Bazy danych",
+                session: "Styl CKE 2025/2026",
+                question: "Co oznacza relacja jeden-do-wielu (1:N) między tabelą 'autorzy' a tabelą 'ksiazki'?",
+                code: null,
+                options: [
+                    "Jeden autor może napisać wiele książek, a każda książka ma przypisanego jednego autora (klucz obcy w tabeli ksiazki).",
+                    "Każda książka musi mieć co najmniej dwóch autorów.",
+                    "Wymaga utworzenia dodatkowej tabeli pośredniczącej między autorami a książkami.",
+                    "Jeden autor może napisać tylko jedną książkę."
+                ],
+                correct: 0,
+                explanation: "W relacji 1:N jeden rekord tabeli nadrzędnej (autorzy) może być powiązany z wieloma rekordami tabeli podrzędnej (ksiazki), która przechowuje klucz obcy (np. autor_id)."
+            },
+            {
+                id: 7,
+                category: "SQL / Bazy danych",
+                session: "Styl CKE 2025/2026",
+                question: "Kiedy tabela relacyjnej bazy danych spełnia trzecią postać normalną (3NF)?",
+                code: null,
+                options: [
+                    "Gdy zawiera dokładnie trzy kolumny i klucz główny.",
+                    "Gdy jest w 2NF oraz żadna kolumna niekluczowa nie jest zależna przechodnio od klucza głównego (nie zależy od innej kolumny niekluczowej).",
+                    "Gdy wszystkie wartości w tabeli są liczbami całkowitymi.",
+                    "Gdy nie zawiera żadnych kluczy obcych."
+                ],
+                correct: 1,
+                explanation: "3NF wymaga spełnienia 2NF oraz wyeliminowania zależności przechodnich – atrybuty niekluczowe muszą zależeć wyłącznie od klucza głównego, a nie od innych kolumn niekluczowych."
+            },
+            {
+                id: 8,
+                category: "SQL / Bazy danych",
+                session: "Styl CKE 2025/2026",
+                question: "Co zwróci poniższe zapytanie SQL?",
+                code: "SELECT nazwisko FROM pracownicy WHERE nazwisko LIKE 'K%ski';",
+                options: [
+                    "Nazwiska zawierające dokładnie 5 znaków.",
+                    "Nazwiska zaczynające się na literę 'K' i kończące ciągiem 'ski'.",
+                    "Nazwiska, w których drugą literą jest 'K'.",
+                    "Wyłącznie nazwisko 'K%ski'."
+                ],
+                correct: 1,
+                explanation: "W operatorze LIKE znak procentu (%) zastępuje dowolny ciąg zero lub więcej znaków. Wzorzec 'K%ski' dopasuje np. Kowalski, Kamiński, Kski."
+            },
+            {
+                id: 9,
+                category: "SQL / Bazy danych",
+                session: "Styl CKE 2025/2026",
+                question: "Jaką rolę pełni więz integralności FOREIGN KEY (klucz obcy) w bazie danych?",
+                code: null,
+                options: [
+                    "Automatycznie szyfruje dane w kolumnie.",
+                    "Wymusza unikalność każdej wartości w tabeli.",
+                    "Zapewnia spójność referencyjną, gwarantując, że wartość w kolumnie istnieje jako klucz główny w tabeli powiązanej.",
+                    "Przyspiesza wyłącznie operacje usuwania całej bazy danych."
+                ],
+                correct: 2,
+                explanation: "Klucz obcy pilnuje spójności referencyjnej – uniemożliwia wstawienie identyfikatora, który nie istnieje w tabeli nadrzędnej."
+            },
+            {
+                id: 10,
+                category: "SQL / Bazy danych",
+                session: "Styl CKE 2025/2026",
+                question: "Które polecenie SQL usunie z tabeli 'zamowienia' wszystkie rekordy o statusie 'anulowane', pozostawiając strukturę tabeli nienaruszoną?",
+                code: null,
+                options: [
+                    "DROP FROM zamowienia WHERE status = 'anulowane';",
+                    "TRUNCATE TABLE zamowienia WHERE status = 'anulowane';",
+                    "DELETE FROM zamowienia WHERE status = 'anulowane';",
+                    "REMOVE FROM zamowienia WHERE status = 'anulowane';"
+                ],
+                correct: 2,
+                explanation: "Polecenie DELETE FROM ... WHERE ... usuwa wybrane wiersze. DROP usuwa całą tabelę, a TRUNCATE czyści całą tabelę bez możliwości użycia WHERE."
+            },
+
+            // --- 2. PHP (8 pytań) ---
+            {
+                id: 11,
+                category: "PHP",
+                session: "Styl CKE 2025/2026",
+                question: "Co wyświetli poniższy fragment kodu PHP przy założeniu, że zapytanie SQL zwróciło poprawny wynik z kolumnami 'imie' oraz 'wiek'?",
+                code: "$res = mysqli_query($conn, \"SELECT imie, wiek FROM uczniowie\");\nwhile ($row = mysqli_fetch_assoc($res)) {\n    echo $row['imie'] . \" - \" . $row['wiek'] . \"<br>\";\n}",
+                options: [
+                    "Błąd składniowy, ponieważ mysqli_fetch_assoc zwraca tablicę indeksowaną wyłącznie liczbami.",
+                    "Imię i wiek każdego ucznia z wyniku zapytania, każde w nowej linii.",
+                    "Wyłącznie pierwszy rekord z tabeli uczniowie.",
+                    "Liczbę wszystkich rekordów w tabeli uczniowie."
+                ],
+                correct: 1,
+                explanation: "Funkcja mysqli_fetch_assoc() pobiera kolejny wiersz wyniku jako tablicę asocjacyjną (kluczami są nazwy kolumn). Pętla while iteruje po wszystkich zwróconych rekordach."
+            },
+            {
+                id: 12,
+                category: "PHP",
+                session: "Styl CKE 2025/2026",
+                question: "Która funkcja w PHP służy do bezpiecznego haszowania haseł użytkowników przed ich zapisaniem w bazie danych (z automatycznym użyciem soli)?",
+                code: null,
+                options: [
+                    "md5($haslo)",
+                    "sha1($haslo)",
+                    "password_hash($haslo, PASSWORD_DEFAULT)",
+                    "base64_encode($haslo)"
+                ],
+                correct: 2,
+                explanation: "password_hash() wykorzystuje nowoczesne algorytmy (np. bcrypt/argon2) i automatycznie generuje losową sól. Funkcje md5 i sha1 są przestarzałe i podatne na ataki, a base64 to kodowanie, nie szyfrowanie."
+            },
+            {
+                id: 13,
+                category: "PHP",
+                session: "Styl CKE 2025/2026",
+                question: "Jaka jest główna różnica między instrukcjami include a require w języku PHP w przypadku braku dołączanego pliku?",
+                code: null,
+                options: [
+                    "include generuje ostrzeżenie (Warning) i skrypt działa dalej, natomiast require generuje błąd krytyczny (Fatal Error) i zatrzymuje skrypt.",
+                    "require służy tylko do plików HTML, a include tylko do plików PHP.",
+                    "include zatrzymuje wykonywanie skryptu, a require ignoruje błąd.",
+                    "Nie ma żadnej różnicy między tymi instrukcjami."
+                ],
+                correct: 0,
+                explanation: "Gdy plik nie istnieje, require kończy działanie skryptu błędem krytycznym (E_COMPILE_ERROR), co jest pożądane np. dla plików konfiguracyjnych bazy danych. include emituje jedynie ostrzeżenie."
+            },
+            {
+                id: 14,
+                category: "PHP",
+                session: "Styl CKE 2025/2026",
+                question: "Która tablica superglobalna w PHP przechowuje dane przesłane formularzem HTML z atrybutem method=\"POST\"?",
+                code: null,
+                options: [
+                    "$_GET",
+                    "$_POST",
+                    "$_SESSION",
+                    "$_SERVER"
+                ],
+                correct: 1,
+                explanation: "Dane przesyłane w ciele żądania HTTP metodą POST są dostępne w tablicy superglobalnej $_POST."
+            },
+            {
+                id: 15,
+                category: "PHP",
+                session: "Styl CKE 2025/2026",
+                question: "Co musi zostać wywołane na samym początku skryptu PHP, aby móc korzystać z tablicy $_SESSION?",
+                code: null,
+                options: [
+                    "setcookie();",
+                    "session_init();",
+                    "session_start();",
+                    "start_session();"
+                ],
+                correct: 2,
+                explanation: "Funkcja session_start() inicjuje nową sesję lub wznawia istniejącą i musi zostać wywołana przed wysłaniem jakichkolwiek danych do przeglądarki."
+            },
+            {
+                id: 16,
+                category: "PHP",
+                session: "Styl CKE 2025/2026",
+                question: "Jaki wynik zostanie wyświetlony po uruchomieniu poniższego kodu PHP?",
+                code: "$owoce = [\"jabłko\", \"banan\", \"gruszka\"];\necho count($owoce) . \" \" . $owoce[1];",
+                options: [
+                    "3 jabłko",
+                    "3 banan",
+                    "2 banan",
+                    "3 gruszka"
+                ],
+                correct: 1,
+                explanation: "count($owoce) zwraca liczbę elementów (3). Tablice w PHP są indeksowane od 0, więc $owoce[1] to 'banan'."
+            },
+            {
+                id: 17,
+                category: "PHP",
+                session: "Styl CKE 2025/2026",
+                question: "Które polecenie prawidłowo zamyka połączenie z bazą danych MySQL utworzone funkcją mysqli_connect()?",
+                code: "$conn = mysqli_connect('localhost', 'root', '', 'szkola');",
+                options: [
+                    "mysqli_end($conn);",
+                    "mysqli_disconnect($conn);",
+                    "mysqli_close($conn);",
+                    "close_db($conn);"
+                ],
+                correct: 2,
+                explanation: "Do zamknięcia otwartego połączenia w rozszerzeniu proceduralnym MySQLi służy funkcja mysqli_close($conn)."
+            },
+            {
+                id: 18,
+                category: "PHP",
+                session: "Styl CKE 2025/2026",
+                question: "W jakim celu w aplikacjach PHP stosuje się funkcję htmlspecialchars() przy wyświetlaniu danych wprowadzonych przez użytkownika?",
+                code: "echo htmlspecialchars($_POST['komentarz']);",
+                options: [
+                    "Aby przyspieszyć renderowanie strony w przeglądarce.",
+                    "Aby zabezpieczyć stronę przed atakiem XSS poprzez zamianę znaków specjalnych HTML (np. <, >) na encje.",
+                    "Aby usunąć wszystkie spacje z tekstu.",
+                    "Aby przekonwertować tekst na zapytanie SQL."
+                ],
+                correct: 1,
+                explanation: "htmlspecialchars() konwertuje znaki takie jak < i > na &lt; i &gt;, dzięki czemu przeglądarka wyświetla je jako zwykły tekst, a nie wykonuje wstrzykniętego kodu HTML/JS (ochrona przed XSS)."
+            },
+
+            // --- 3. HTML5 (7 pytań) ---
+            {
+                id: 19,
+                category: "HTML5",
+                session: "Styl CKE 2025/2026",
+                question: "Który zestaw znaczników HTML5 składa się wyłącznie ze znaczników semantycznych?",
+                code: null,
+                options: [
+                    "<div>, <span>, <b>, <i>",
+                    "<header>, <nav>, <article>, <aside>, <footer>",
+                    "<table>, <div>, <br>, <hr>",
+                    "<font>, <center>, <main>, <section>"
+                ],
+                correct: 1,
+                explanation: "Znaczniki <header>, <nav>, <article>, <aside> i <footer> jednoznacznie opisują znaczenie i rolę sekcji na stronie dla przeglądarek, wyszukiwarek (SEO) i czytników ekranu."
+            },
+            {
+                id: 20,
+                category: "HTML5",
+                session: "Styl CKE 2025/2026",
+                question: "Co spowoduje użycie atrybutu colspan=\"3\" w znaczniku <td> tabeli HTML?",
+                code: "<tr>\n  <td colspan=\"3\">Podsumowanie</td>\n</tr>",
+                options: [
+                    "Scali komórkę w pionie na wysokość 3 wierszy.",
+                    "Scali komórkę w poziomie na szerokość 3 kolumn.",
+                    "Ustawi szerokość obramowania komórki na 3 piksele.",
+                    "Podzieli komórkę na 3 mniejsze kolumny."
+                ],
+                correct: 1,
+                explanation: "Atrybut colspan (column span) łączy komórki w poziomie (kolumny), natomiast rowspan łączy komórki w pionie (wiersze)."
+            },
+            {
+                id: 21,
+                category: "HTML5",
+                session: "Styl CKE 2025/2026",
+                question: "Dlaczego zgodnie ze standardem WCAG 2.1 atrybut alt w znaczniku <img> jest kluczowy?",
+                code: "<img src=\"wykres.png\" alt=\"Wykres sprzedaży w 2026 roku\">",
+                options: [
+                    "Zmniejsza rozmiar pliku graficznego na serwerze.",
+                    "Dostarcza tekst alternatywny dla czytników ekranu osób niewidomych oraz wyświetla się, gdy obraz nie może zostać załadowany.",
+                    "Automatycznie centruje obrazek na stronie.",
+                    "Jest wymagany wyłącznie dla plików w formacie SVG."
+                ],
+                correct: 1,
+                explanation: "Atrybut alt zapewnia dostępność cyfrową (WCAG) – czytniki ekranu odczytują jego treść użytkownikom z niepełnosprawnością wzroku, a wyszukiwarki wykorzystują go do indeksowania obrazów."
+            },
+            {
+                id: 22,
+                category: "HTML5",
+                session: "Styl CKE 2025/2026",
+                question: "Który element formularza HTML5 pozwala użytkownikowi wybrać wartość liczbową za pomocą suwaka?",
+                code: null,
+                options: [
+                    "<input type=\"slider\">",
+                    "<input type=\"range\">",
+                    "<input type=\"number\">",
+                    "<input type=\"scroll\">"
+                ],
+                correct: 1,
+                explanation: "Pole <input type=\"range\" min=\"0\" max=\"100\"> renderuje w przeglądarce interaktywny suwak."
+            },
+            {
+                id: 23,
+                category: "HTML5",
+                session: "Styl CKE 2025/2026",
+                question: "Jakie zadanie spełnia poniższy znacznik <meta> umieszczony w sekcji <head> dokumentu HTML5?",
+                code: "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+                options: [
+                    "Ustawia kodowanie polskich znaków na UTF-8.",
+                    "Dostosowuje szerokość obszaru wyświetlania (viewport) do szerokości ekranu urządzenia, co jest podstawą RWD.",
+                    "Blokuje indeksowanie strony przez roboty Google.",
+                    "Przekierowuje użytkownika na wersję mobilną pod innym adresem URL."
+                ],
+                correct: 1,
+                explanation: "Meta viewport sprawia, że przeglądarki mobilne nie skalują sztucznie strony jak na monitorze desktopowym, umożliwiając poprawne działanie Responsive Web Design."
+            },
+            {
+                id: 24,
+                category: "HTML5",
+                session: "Styl CKE 2025/2026",
+                question: "Do czego służy atrybut pattern w elemencie <input> formularza HTML5?",
+                code: "<input type=\"text\" pattern=\"[0-9]{2}-[0-9]{3}\" required>",
+                options: [
+                    "Określa kolor tła pola tekstowego.",
+                    "Definiuje wyrażenie regularne (RegEx), do którego musi pasować wpisana wartość przed wysłaniem formularza.",
+                    "Wyświetla podpowiedź wewnątrz pustego pola.",
+                    "Ogranicza wyłącznie maksymalną liczbę znaków."
+                ],
+                correct: 1,
+                explanation: "Atrybut pattern pozwala na wbudowaną walidację po stronie przeglądarki za pomocą wyrażenia regularnego (w przykładzie: polski kod pocztowy, np. 05-800)."
+            },
+            {
+                id: 25,
+                category: "HTML5",
+                session: "Styl CKE 2025/2026",
+                question: "Który znacznik HTML5 służy do powiązania etykiety tekstowej z konkretnym polem formularza (poprawiając użyteczność i dostępność)?",
+                code: "<label for=\"login\">Nazwa użytkownika:</label>\n<input type=\"text\" id=\"login\" name=\"login\">",
+                options: [
+                    "Znacznik <label> z atrybutem for równym wartości id pola <input>.",
+                    "Znacznik <caption> z atrybutem name.",
+                    "Znacznik <legend> umieszczony poza formularzem.",
+                    "Znacznik <span> z atrybutem target."
+                ],
+                correct: 0,
+                explanation: "Powiązanie <label for=\"...\"> z id pola <input> sprawia, że kliknięcie tekstu etykiety aktywuje pole formularza i pomaga czytnikom ekranu."
+            },
+
+            // --- 4. CSS3 (7 pytań) ---
+            {
+                id: 26,
+                category: "CSS3",
+                session: "Styl CKE 2025/2026",
+                question: "Jaką całkowitą szerokość (zajmowaną w układzie strony) będzie miał element <div> z poniższymi regułami CSS?",
+                code: "div {\n  box-sizing: border-box;\n  width: 200px;\n  padding: 20px;\n  border: 5px solid black;\n}",
+                options: [
+                    "250px",
+                    "240px",
+                    "200px",
+                    "150px"
+                ],
+                correct: 2,
+                explanation: "Właściwość box-sizing: border-box sprawia, że padding i border są wliczane w zadeklarowaną szerokość (width), więc element ma dokładnie 200px szerokości."
+            },
+            {
+                id: 27,
+                category: "CSS3",
+                session: "Styl CKE 2025/2026",
+                question: "Która właściwość w układzie CSS Flexbox odpowiada za wyrównanie elementów wzdłuż osi głównej (domyślnie poziomej)?",
+                code: ".kontener {\n  display: flex;\n  /* wyrównanie w poziomie */\n}",
+                options: [
+                    "align-items",
+                    "justify-content",
+                    "flex-wrap",
+                    "text-align"
+                ],
+                correct: 1,
+                explanation: "W Flexboxie justify-content steruje wyrównaniem wzdłuż osi głównej (main axis), natomiast align-items wzdłuż osi poprzecznej (cross axis)."
+            },
+            {
+                id: 28,
+                category: "CSS3",
+                session: "Styl CKE 2025/2026",
+                question: "Który z poniższych selektorów CSS ma najwyższą specyficzność (priorytet)?",
+                code: null,
+                options: [
+                    "p.opis",
+                    "div > p",
+                    "#naglowek",
+                    "body main p"
+                ],
+                correct: 2,
+                explanation: "Selektor identyfikatora (#naglowek) ma specyficzność (1,0,0), co przewyższa dowolną liczbę selektorów klas (0,1,0) i znaczników (0,0,1)."
+            },
+            {
+                id: 29,
+                category: "CSS3",
+                session: "Styl CKE 2025/2026",
+                question: "Do czego odnosi się jednostka 'rem' w CSS3?",
+                code: "h1 { font-size: 2rem; }",
+                options: [
+                    "Do rozmiaru czcionki elementu nadrzędnego (rodzica).",
+                    "Do rozmiaru czcionki elementu głównego dokumentu (<html>).",
+                    "Do 1% szerokości okna przeglądarki.",
+                    "Do 1% wysokości okna przeglądarki."
+                ],
+                correct: 1,
+                explanation: "Jednostka rem (root em) jest zawsze względna wobec rozmiaru czcionki elementu <html>, w przeciwieństwie do em, która odnosi się do rodzica."
+            },
+            {
+                id: 30,
+                category: "CSS3",
+                session: "Styl CKE 2025/2026",
+                question: "Co spowoduje poniższa reguła CSS z wykorzystaniem pseudoklasy :nth-child?",
+                code: "tr:nth-child(even) {\n  background-color: #f2f2f2;\n}",
+                options: [
+                    "Pokoloruje tło wszystkich nieparzystych wierszy tabeli.",
+                    "Pokoloruje tło wszystkich parzystych wierszy tabeli.",
+                    "Pokoloruje wyłącznie pierwszy i ostatni wiersz tabeli.",
+                    "Pokoloruje wiersz po najechaniu na niego kursorem."
+                ],
+                correct: 1,
+                explanation: "Słowo kluczowe 'even' oznacza elementy parzyste (2, 4, 6...), natomiast 'odd' oznacza elementy nieparzyste."
+            },
+            {
+                id: 31,
+                category: "CSS3",
+                session: "Styl CKE 2025/2026",
+                question: "Kiedy zostaną zastosowane style wewnątrz poniższego zapytania medialnego (Media Query)?",
+                code: "@media (max-width: 768px) {\n  .menu { flex-direction: column; }\n}",
+                options: [
+                    "Gdy szerokość okna przeglądarki wynosi dokładnie 768px lub więcej.",
+                    "Gdy szerokość okna przeglądarki wynosi 768px lub mniej.",
+                    "Wyłącznie podczas drukowania strony.",
+                    "Gdy wysokość ekranu przekracza 768px."
+                ],
+                correct: 1,
+                explanation: "Warunek max-width: 768px aktywuje reguły CSS dla ekranów o szerokości nie większej niż 768px (typowo tablety w pionie i smartfony)."
+            },
+            {
+                id: 32,
+                category: "CSS3",
+                session: "Styl CKE 2025/2026",
+                question: "Jaką siatkę utworzy poniższa deklaracja CSS Grid?",
+                code: ".grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 16px;\n}",
+                options: [
+                    "3 wiersze o wysokości 16px każdy.",
+                    "3 kolumny o równej szerokości z odstępem 16px między elementami.",
+                    "1 kolumnę o szerokości 3px.",
+                    "Siatkę o stałej szerokości 300px."
+                ],
+                correct: 1,
+                explanation: "repeat(3, 1fr) tworzy trzy kolumny dzielące dostępną przestrzeń po równo (każda po 1 frakcji), a gap: 16px ustawia odstępy między komórkami."
+            },
+
+            // --- 5. JAVASCRIPT (5 pytań) ---
+            {
+                id: 33,
+                category: "JavaScript",
+                session: "Styl CKE 2025/2026",
+                question: "Co wypisze w konsoli poniższy kod JavaScript?",
+                code: "console.log(5 == \"5\");\nconsole.log(5 === \"5\");",
+                options: [
+                    "true oraz true",
+                    "false oraz false",
+                    "true oraz false",
+                    "false oraz true"
+                ],
+                correct: 2,
+                explanation: "Operator == porównuje wartości z niejawną konwersją typów (5 == '5' daje true). Operator === (ścisłe porównanie) sprawdza zarówno wartość, jak i typ danych (liczba vs string daje false)."
+            },
+            {
+                id: 34,
+                category: "JavaScript",
+                session: "Styl CKE 2025/2026",
+                question: "Która metoda obiektu document pozwala pobrać pierwszy element HTML pasujący do podanego selektora CSS (np. klasy .przycisk)?",
+                code: null,
+                options: [
+                    "document.getElementById('.przycisk')",
+                    "document.querySelector('.przycisk')",
+                    "document.getElementsByTagName('.przycisk')",
+                    "document.selectCSS('.przycisk')"
+                ],
+                correct: 1,
+                explanation: "document.querySelector() przyjmuje dowolny poprawny selektor CSS i zwraca pierwszy pasujący element w drzewie DOM (lub null, jeśli go nie znajdzie)."
+            },
+            {
+                id: 35,
+                category: "JavaScript",
+                session: "Styl CKE 2025/2026",
+                question: "Jaka jest różnica między właściwością innerHTML a textContent w manipulacji DOM?",
+                code: "element.textContent = \"<b>Tekst</b>\";",
+                options: [
+                    "textContent wstawia czysty tekst (znaczniki HTML są wyświetlane dosłownie), natomiast innerHTML parsuje kod HTML.",
+                    "innerHTML działa tylko w starszych przeglądarkach.",
+                    "textContent automatycznie usuwa wszystkie klasy CSS elementu.",
+                    "Nie ma między nimi żadnej różnicy."
+                ],
+                correct: 0,
+                explanation: "textContent traktuje przypisany ciąg wyłącznie jako tekst (jest bezpieczniejszy pod kątem XSS), natomiast innerHTML interpretuje znaczniki HTML i buduje z nich węzły DOM."
+            },
+            {
+                id: 36,
+                category: "JavaScript",
+                session: "Styl CKE 2025/2026",
+                question: "W jaki sposób prawidłowo zapisać w przeglądarce wartość 'dark' pod kluczem 'motyw', aby przetrwała ona po zamknięciu karty (Web Storage API)?",
+                code: null,
+                options: [
+                    "localStorage.setItem('motyw', 'dark');",
+                    "sessionStorage.save('motyw', 'dark');",
+                    "document.localStorage = 'dark';",
+                    "window.saveData('motyw', 'dark');"
+                ],
+                correct: 0,
+                explanation: "Obiekt localStorage przechowuje dane trwale w przeglądarce (nawet po jej zamknięciu), a do zapisu służy metoda setItem(klucz, wartość)."
+            },
+            {
+                id: 37,
+                category: "JavaScript",
+                session: "Styl CKE 2025/2026",
+                question: "Który zapis poprawnie podłącza funkcję oblicz() do zdarzenia kliknięcia przycisku o id=\"btn\" w nowoczesnym JavaScript?",
+                code: "const btn = document.getElementById('btn');",
+                options: [
+                    "btn.addEventListener('click', oblicz);",
+                    "btn.addEvent('onclick', oblicz());",
+                    "btn.listen('click', oblicz);",
+                    "btn.onClickEvent = oblicz;"
+                ],
+                correct: 0,
+                explanation: "Metoda addEventListener('click', oblicz) jest zalecanym standardem rejestracji zdarzeń. Przekazujemy referencję do funkcji (bez nawiasów), aby wykonała się dopiero po kliknięciu."
+            },
+
+            // --- 6. GRAFIKA I NARZĘDZIA (3 pytania) ---
+            {
+                id: 38,
+                category: "Grafika i Narzędzia",
+                session: "Styl CKE 2025/2026",
+                question: "Który format graficzny jest formatem wektorowym, umożliwiającym bezstratne skalowanie logo na stronach internetowych do dowolnego rozmiaru?",
+                code: null,
+                options: [
+                    "JPEG",
+                    "PNG",
+                    "SVG",
+                    "BMP"
+                ],
+                correct: 2,
+                explanation: "SVG (Scalable Vector Graphics) opisuje grafikę za pomocą figur geometrycznych w formacie XML, dzięki czemu zachowuje idealną ostrość w każdej rozdzielczości."
+            },
+            {
+                id: 39,
+                category: "Grafika i Narzędzia",
+                session: "Styl CKE 2025/2026",
+                question: "Co oznacza kod odpowiedzi HTTP 403 (Forbidden) zwrócony przez serwer WWW?",
+                code: null,
+                options: [
+                    "Żądany zasób nie został znaleziony na serwerze.",
+                    "Serwer zrozumiał żądanie, ale odmawia dostępu do zasobu (brak uprawnień).",
+                    "Wystąpił wewnętrzny błąd serwera.",
+                    "Zasób został trwale przeniesiony pod nowy adres URL."
+                ],
+                correct: 1,
+                explanation: "Kod 403 oznacza brak uprawnień dostępu (Forbidden). Dla porównania: 404 to Not Found, 500 to Internal Server Error, a 301 to Moved Permanently."
+            },
+            {
+                id: 40,
+                category: "Grafika i Narzędzia",
+                session: "Styl CKE 2025/2026",
+                question: "Które polecenie systemu kontroli wersji Git służy do zatwierdzenia przygotowanych wcześniej zmian (ze staging area) w lokalnym repozytorium?",
+                code: null,
+                options: [
+                    "git push -m \"Opis zmian\"",
+                    "git commit -m \"Opis zmian\"",
+                    "git pull -m \"Opis zmian\"",
+                    "git init -m \"Opis zmian\""
+                ],
+                correct: 1,
+                explanation: "Polecenie git commit -m \"...\" zapisuje migawkę zmian w lokalnej historii repozytorium. git push wysyła zatwierdzone commity na serwer zdalny."
+            }
+        ];
+
+        /* =========================================================================
+           STAN APLIKACJI
+        ========================================================================= */
+        const state = {
+            mode: "exam", // "exam" | "study"
+            questions: [],
+            currentIndex: 0,
+            answers: {}, // { questionId: selectedIndex }
+            flags: new Set(), // Set of questionId
+            timerInterval: null,
+            secondsElapsed: 0,
+            timeLimitSeconds: 60 * 60, // 60 minut
+            isFinished: false
+        };
+
+        /* =========================================================================
+           REFERENCJE DO ELEMENTÓW DOM
+        ========================================================================= */
+        const el = {
+            startScreen: document.getElementById("startScreen"),
+            examScreen: document.getElementById("examScreen"),
+            resultsScreen: document.getElementById("resultsScreen"),
+
+            themeToggleBtn: document.getElementById("themeToggleBtn"),
+            themeIcon: document.getElementById("themeIcon"),
+            themeLabel: document.getElementById("themeLabel"),
+
+            modeExamBtn: document.getElementById("modeExamBtn"),
+            modeStudyBtn: document.getElementById("modeStudyBtn"),
+            shuffleCheckbox: document.getElementById("shuffleCheckbox"),
+            startTestBtn: document.getElementById("startTestBtn"),
+
+            questionCounter: document.getElementById("questionCounter"),
+            answeredCounter: document.getElementById("answeredCounter"),
+            progressFill: document.getElementById("progressFill"),
+            timerBadge: document.getElementById("timerBadge"),
+            timerText: document.getElementById("timerText"),
+            finishTestBtn: document.getElementById("finishTestBtn"),
+
+            qCategory: document.getElementById("qCategory"),
+            qSession: document.getElementById("qSession"),
+            qText: document.getElementById("qText"),
+            qCode: document.getElementById("qCode"),
+            optionsList: document.getElementById("optionsList"),
+            studyExplanation: document.getElementById("studyExplanation"),
+            studyExplanationText: document.getElementById("studyExplanationText"),
+
+            flagBtn: document.getElementById("flagBtn"),
+            prevBtn: document.getElementById("prevBtn"),
+            nextBtn: document.getElementById("nextBtn"),
+            navGrid: document.getElementById("navGrid"),
+            flaggedCount: document.getElementById("flaggedCount"),
+
+            resultStatusBadge: document.getElementById("resultStatusBadge"),
+            resultScoreBig: document.getElementById("resultScoreBig"),
+            resultTimeInfo: document.getElementById("resultTimeInfo"),
+            categoryBreakdown: document.getElementById("categoryBreakdown"),
+            reviewList: document.getElementById("reviewList"),
+            restartBtn: document.getElementById("restartBtn"),
+
+            confirmModal: document.getElementById("confirmModal"),
+            confirmModalText: document.getElementById("confirmModalText"),
+            cancelFinishBtn: document.getElementById("cancelFinishBtn"),
+            confirmFinishBtn: document.getElementById("confirmFinishBtn")
+        };
+
+        const LETTERS = ["A", "B", "C", "D"];
+
+        /* =========================================================================
+           MOTYW JASNY / CIEMNY
+        ========================================================================= */
+        function initTheme() {
+            const saved = localStorage.getItem("inf03_theme");
+            if (saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+                setTheme("dark");
+            } else {
+                setTheme("light");
+            }
+        }
+
+        function setTheme(theme) {
+            document.documentElement.setAttribute("data-theme", theme);
+            localStorage.setItem("inf03_theme", theme);
+            if (theme === "dark") {
+                el.themeIcon.textContent = "☀️";
+                el.themeLabel.textContent = "Tryb jasny";
+            } else {
+                el.themeIcon.textContent = "🌙";
+                el.themeLabel.textContent = "Tryb ciemny";
+            }
+        }
+
+        el.themeToggleBtn.addEventListener("click", () => {
+            const current = document.documentElement.getAttribute("data-theme");
+            setTheme(current === "dark" ? "light" : "dark");
+        });
+
+        /* =========================================================================
+           WYBÓR TRYBU I START TESTU
+        ========================================================================= */
+        el.modeExamBtn.addEventListener("click", () => {
+            state.mode = "exam";
+            el.modeExamBtn.classList.add("selected");
+            el.modeStudyBtn.classList.remove("selected");
+        });
+
+        el.modeStudyBtn.addEventListener("click", () => {
+            state.mode = "study";
+            el.modeStudyBtn.classList.add("selected");
+            el.modeExamBtn.classList.remove("selected");
+        });
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function startTest() {
+            state.questions = el.shuffleCheckbox.checked
+                ? shuffleArray(QUESTIONS_DB)
+                : [...QUESTIONS_DB];
+            state.currentIndex = 0;
+            state.answers = {};
+            state.flags = new Set();
+            state.secondsElapsed = 0;
+            state.isFinished = false;
+
+            el.startScreen.classList.add("hidden");
+            el.resultsScreen.classList.add("hidden");
+            el.examScreen.classList.remove("hidden");
+
+            buildNavGrid();
+            renderQuestion();
+            startTimer();
+        }
+
+        el.startTestBtn.addEventListener("click", startTest);
+
+        /* =========================================================================
+           ZEGAR
+        ========================================================================= */
+        function formatTime(totalSeconds) {
+            const m = Math.floor(totalSeconds / 60);
+            const s = totalSeconds % 60;
+            return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+        }
+
+        function startTimer() {
+            clearInterval(state.timerInterval);
+            updateTimerDisplay();
+            state.timerInterval = setInterval(() => {
+                state.secondsElapsed++;
+                updateTimerDisplay();
+                if (state.mode === "exam" && state.secondsElapsed >= state.timeLimitSeconds) {
+                    finishTest();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            if (state.mode === "exam") {
+                const remaining = Math.max(0, state.timeLimitSeconds - state.secondsElapsed);
+                el.timerText.textContent = formatTime(remaining);
+                if (remaining <= 300) {
+                    el.timerBadge.classList.add("low-time");
+                } else {
+                    el.timerBadge.classList.remove("low-time");
+                }
+            } else {
+                el.timerBadge.classList.remove("low-time");
+                el.timerText.textContent = formatTime(state.secondsElapsed);
+            }
+        }
+
+        /* =========================================================================
+           RENDEROWANIE PYTANIA I NAWIGACJI
+        ========================================================================= */
+        function buildNavGrid() {
+            el.navGrid.innerHTML = "";
+            state.questions.forEach((q, idx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "nav-cell";
+                btn.textContent = idx + 1;
+                btn.dataset.index = idx;
+                btn.addEventListener("click", () => {
+                    state.currentIndex = idx;
+                    renderQuestion();
+                });
+                el.navGrid.appendChild(btn);
+            });
+        }
+
+        function updateNavGrid() {
+            const cells = el.navGrid.querySelectorAll(".nav-cell");
+            cells.forEach((cell, idx) => {
+                const q = state.questions[idx];
+                const userAns = state.answers[q.id];
+                cell.className = "nav-cell";
+
+                if (idx === state.currentIndex) cell.classList.add("current");
+                if (state.flags.has(q.id)) cell.classList.add("flagged");
+
+                if (userAns !== undefined) {
+                    if (state.mode === "study") {
+                        cell.classList.add(userAns === q.correct ? "correct" : "wrong");
+                    } else {
+                        cell.classList.add("answered");
+                    }
+                }
+            });
+
+            el.flaggedCount.textContent = `🚩 ${state.flags.size}`;
+            const answeredCount = Object.keys(state.answers).length;
+            el.answeredCounter.textContent = `Udzielono odpowiedzi: ${answeredCount} / ${state.questions.length}`;
+        }
+
+        function renderQuestion() {
+            const q = state.questions[state.currentIndex];
+            const userAns = state.answers[q.id];
+
+            // Pasek postępu
+            el.questionCounter.textContent = `Pytanie ${state.currentIndex + 1} / ${state.questions.length}`;
+            el.progressFill.style.width = `${((state.currentIndex + 1) / state.questions.length) * 100}%`;
+
+            // Metadane i treść
+            el.qCategory.textContent = q.category;
+            el.qSession.textContent = q.session;
+            el.qText.textContent = `${state.currentIndex + 1}. ${q.question}`;
+
+            // Blok kodu
+            if (q.code) {
+                el.qCode.classList.remove("hidden");
+                el.qCode.querySelector("code").textContent = q.code;
+            } else {
+                el.qCode.classList.add("hidden");
+            }
+
+            // Przycisk flagi
+            if (state.flags.has(q.id)) {
+                el.flagBtn.className = "btn btn-warning";
+                el.flagBtn.textContent = "🚩 Oznaczone";
+            } else {
+                el.flagBtn.className = "btn btn-secondary";
+                el.flagBtn.textContent = "🚩 Oznacz do sprawdzenia";
+            }
+
+            // Odpowiedzi
+            el.optionsList.innerHTML = "";
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "option-btn";
+
+                const letterSpan = document.createElement("span");
+                letterSpan.className = "option-letter";
+                letterSpan.textContent = LETTERS[idx];
+
+                const textSpan = document.createElement("span");
+                textSpan.textContent = optText;
+
+                btn.appendChild(letterSpan);
+                btn.appendChild(textSpan);
+
+                if (state.mode === "study" && userAns !== undefined) {
+                    btn.disabled = true;
+                    if (idx === q.correct) {
+                        btn.classList.add("correct");
+                    } else if (idx === userAns) {
+                        btn.classList.add("wrong");
+                    }
+                } else if (userAns === idx) {
+                    btn.classList.add("selected");
+                }
+
+                btn.addEventListener("click", () => selectAnswer(idx));
+                el.optionsList.appendChild(btn);
+            });
+
+            // Wyjaśnienie w trybie nauki
+            if (state.mode === "study" && userAns !== undefined) {
+                el.studyExplanation.classList.remove("hidden");
+                el.studyExplanationText.textContent = q.explanation;
+            } else {
+                el.studyExplanation.classList.add("hidden");
+            }
+
+            // Przyciski Poprzednie / Następne
+            el.prevBtn.disabled = state.currentIndex === 0;
+            el.nextBtn.textContent = state.currentIndex === state.questions.length - 1
+                ? "Zakończ test →"
+                : "Następne →";
+
+            updateNavGrid();
+        }
+
+        function selectAnswer(optionIndex) {
+            const q = state.questions[state.currentIndex];
+            if (state.mode === "study" && state.answers[q.id] !== undefined) {
+                return; // W trybie nauki po sprawdzeniu blokujemy zmianę
+            }
+            state.answers[q.id] = optionIndex;
+            renderQuestion();
+        }
+
+        /* =========================================================================
+           PRZYCISKI NAWIGACJI I SKRÓTY KLAWISZOWE
+        ========================================================================= */
+        el.prevBtn.addEventListener("click", () => {
+            if (state.currentIndex > 0) {
+                state.currentIndex--;
+                renderQuestion();
+            }
+        });
+
+        el.nextBtn.addEventListener("click", () => {
+            if (state.currentIndex < state.questions.length - 1) {
+                state.currentIndex++;
+                renderQuestion();
+            } else {
+                openConfirmModal();
+            }
+        });
+
+        el.flagBtn.addEventListener("click", () => {
+            const q = state.questions[state.currentIndex];
+            if (state.flags.has(q.id)) {
+                state.flags.delete(q.id);
+            } else {
+                state.flags.add(q.id);
+            }
+            renderQuestion();
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (el.examScreen.classList.contains("hidden") || !el.confirmModal.classList.contains("hidden")) {
+                return;
+            }
+            const key = e.key.toLowerCase();
+            if (key === "a") selectAnswer(0);
+            else if (key === "b") selectAnswer(1);
+            else if (key === "c") selectAnswer(2);
+            else if (key === "d") selectAnswer(3);
+            else if (e.key === "ArrowLeft" && state.currentIndex > 0) {
+                state.currentIndex--;
+                renderQuestion();
+            } else if (e.key === "ArrowRight" && state.currentIndex < state.questions.length - 1) {
+                state.currentIndex++;
+                renderQuestion();
+            } else if (key === "f") {
+                el.flagBtn.click();
+            }
+        });
+
+        /* =========================================================================
+           MODAL ZAKOŃCZENIA I OBLICZANIE WYNIKÓW
+        ========================================================================= */
+        function openConfirmModal() {
+            const unanswered = state.questions.length - Object.keys(state.answers).length;
+            if (unanswered > 0) {
+                el.confirmModalText.textContent = `Pozostało ${unanswered} pytań bez odpowiedzi. Czy na pewno chcesz zakończyć test i zobaczyć wyniki?`;
+            } else {
+                el.confirmModalText.textContent = "Odpowiedziałeś na wszystkie 40 pytań. Czy chcesz zakończyć test i sprawdzić wynik?";
+            }
+            el.confirmModal.classList.remove("hidden");
+        }
+
+        el.finishTestBtn.addEventListener("click", openConfirmModal);
+        el.cancelFinishBtn.addEventListener("click", () => el.confirmModal.classList.add("hidden"));
+        el.confirmFinishBtn.addEventListener("click", () => {
+            el.confirmModal.classList.add("hidden");
+            finishTest();
+        });
+
+        function finishTest() {
+            clearInterval(state.timerInterval);
+            state.isFinished = true;
+
+            el.examScreen.classList.add("hidden");
+            el.resultsScreen.classList.remove("hidden");
+
+            let score = 0;
+            const catStats = {};
+
+            state.questions.forEach((q) => {
+                if (!catStats[q.category]) {
+                    catStats[q.category] = { total: 0, correct: 0 };
+                }
+                catStats[q.category].total++;
+                if (state.answers[q.id] === q.correct) {
+                    score++;
+                    catStats[q.category].correct++;
+                }
+            });
+
+            const percent = Math.round((score / state.questions.length) * 100);
+            const passed = percent >= 50;
+
+            el.resultStatusBadge.textContent = passed ? "EGZAMIN ZDANY" : "EGZAMIN NIEZDANY";
+            el.resultStatusBadge.className = `result-status ${passed ? "passed" : "failed"}`;
+            el.resultScoreBig.textContent = `${score} / ${state.questions.length} (${percent}%)`;
+            el.resultTimeInfo.textContent = `Czas rozwiązania: ${formatTime(state.secondsElapsed)} | Tryb: ${state.mode === "exam" ? "Egzamin" : "Nauka"} | Próg zdawalności: 50% (20 pkt)`;
+
+            // Rozbicie kategorii
+            el.categoryBreakdown.innerHTML = "";
+            Object.entries(catStats).forEach(([catName, data]) => {
+                const catPct = Math.round((data.correct / data.total) * 100);
+                const row = document.createElement("div");
+                row.className = "cat-row";
+                row.innerHTML = `
+                    <div class="cat-row-head">
+                        <span>${catName}</span>
+                        <span>${data.correct} / ${data.total} (${catPct}%)</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" style="width: ${catPct}%; background: ${catPct >= 50 ? "var(--success)" : "var(--danger)"};"></div>
+                    </div>
+                `;
+                el.categoryBreakdown.appendChild(row);
+            });
+
+            // Reset filtrów i render przeglądu
+            document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+            document.querySelector('.filter-btn[data-filter="all"]').classList.add("active");
+            renderReview("all");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function renderReview(filter) {
+            el.reviewList.innerHTML = "";
+            let visibleCount = 0;
+
+            state.questions.forEach((q, idx) => {
+                const userAns = state.answers[q.id];
+                const isCorrect = userAns === q.correct;
+
+                if (filter === "wrong" && isCorrect) return;
+                if (filter === "correct" && !isCorrect) return;
+
+                visibleCount++;
+                const item = document.createElement("div");
+                item.className = `review-item ${isCorrect ? "is-correct" : "is-wrong"}`;
+
+                const header = document.createElement("div");
+                header.className = "question-meta";
+                header.innerHTML = `
+                    <div class="badges-group">
+                        <span class="badge badge-cat">${q.category}</span>
+                        <span class="badge badge-session">Pytanie ${idx + 1}</span>
+                    </div>
+                    <strong style="color: ${isCorrect ? "var(--success)" : "var(--danger)"};">
+                        ${isCorrect ? "✔ Poprawna" : "✖ Błędna"}
+                    </strong>
+                `;
+
+                const qTitle = document.createElement("div");
+                qTitle.className = "question-text";
+                qTitle.style.fontSize = "1.02rem";
+                qTitle.style.marginBottom = "0.75rem";
+                qTitle.textContent = q.question;
+
+                item.appendChild(header);
+                item.appendChild(qTitle);
+
+                if (q.code) {
+                    const pre = document.createElement("pre");
+                    pre.className = "code-block";
+                    pre.style.marginBottom = "0.85rem";
+                    const codeEl = document.createElement("code");
+                    codeEl.textContent = q.code;
+                    pre.appendChild(codeEl);
+                    item.appendChild(pre);
+                }
+
+                const ansBox = document.createElement("div");
+                ansBox.className = "review-answers";
+
+                if (!isCorrect) {
+                    const userLine = document.createElement("div");
+                    userLine.className = "ans-line user-wrong";
+                    userLine.textContent = userAns !== undefined
+                        ? `Twoja odpowiedź: ${LETTERS[userAns]}. ${q.options[userAns]}`
+                        : "Twoja odpowiedź: Brak odpowiedzi";
+                    ansBox.appendChild(userLine);
+                }
+
+                const correctLine = document.createElement("div");
+                correctLine.className = "ans-line correct-ans";
+                correctLine.textContent = `Poprawna odpowiedź: ${LETTERS[q.correct]}. ${q.options[q.correct]}`;
+                ansBox.appendChild(correctLine);
+
+                const expLine = document.createElement("div");
+                expLine.style.marginTop = "0.6rem";
+                expLine.style.fontSize = "0.9rem";
+                expLine.style.color = "var(--text-muted)";
+                expLine.textContent = `Wyjaśnienie: ${q.explanation}`;
+
+                item.appendChild(ansBox);
+                item.appendChild(expLine);
+                el.reviewList.appendChild(item);
+            });
+
+            if (visibleCount === 0) {
+                el.reviewList.innerHTML = `<div class="review-item" style="text-align:center; color: var(--text-muted);">Brak pytań w wybranym filtrze.</div>`;
+            }
+        }
+
+        document.querySelectorAll(".filter-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+                btn.classList.add("active");
+                renderReview(btn.dataset.filter);
+            });
+        });
+
+        el.restartBtn.addEventListener("click", () => {
+            el.resultsScreen.classList.add("hidden");
+            el.startScreen.classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        // Inicjalizacja motywu przy starcie
+        initTheme();
+    </script>
+</body>
+</html>
