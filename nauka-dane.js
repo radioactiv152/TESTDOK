@@ -1183,7 +1183,8 @@ const CONFIG = {
   links: [
     { href: "INF03.html", text: "📝 Symulator testu" },
     { href: "nauka-inf04.html", text: "INF.04 · Trener" },
-    { href: "index.html", text: "INF.04 · Laboratorium" }
+    { href: "index.html", text: "INF.04 · Laboratorium" },
+    { href: "warsztat-pc.html", text: "🖥️ Warsztat PC" }
   ],
   drillStrict: ["js", "php"],
   timerMin: 150,

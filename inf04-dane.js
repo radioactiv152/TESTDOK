@@ -3380,7 +3380,8 @@ const CONFIG = {
   ],
   links: [
     { href: "index.html", text: "🧪 Laboratorium testów" },
-    { href: "nauka.html", text: "INF.03 · Trener" }
+    { href: "nauka.html", text: "INF.03 · Trener" },
+    { href: "warsztat-pc.html", text: "🖥️ Warsztat PC" }
   ],
   drillStrict: ["kon", "obi", "alg", "wpf", "react"],
   timerMin: 180,
