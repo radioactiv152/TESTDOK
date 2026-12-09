@@ -648,7 +648,7 @@
   <section id="view-start" class="view active">
     <div class="container-md">
       <div class="hero">
-        <div class="hero-pill">⚡ RIGFORGE STUDIO PRO • 100 PODZESPOŁÓW 2024–2026</div>
+        <div class="hero-pill">⚡ RIGFORGE STUDIO PRO • <span id="heroPartsCount">100</span> PODZESPOŁÓW • CENY: <span id="heroPricesDate">grudzień 2026</span></div>
         <h1>Zbuduj komputer świadomie —<br><span class="grad-text">od wprowadzenia po Benchmark</span></h1>
         <p>Poznaj zasady doboru sprzętu, złóż swój zestaw wizualnie w interaktywnym symulatorze obudowy SVG, sprawdź kompatybilność na żywo i uruchom pełny Benchmark z raportem „Do czego najlepiej się nadaje?”.</p>
         <div class="hero-cta">
@@ -658,7 +658,7 @@
         </div>
 
         <div class="hero-stats">
-          <div class="h-stat"><div class="h-stat-val">100</div><div class="h-stat-lbl">Realnych podzespołów</div></div>
+          <div class="h-stat"><div class="h-stat-val" id="statPartsCount">100</div><div class="h-stat-lbl">Realnych podzespołów (ceny orientacyjne)</div></div>
           <div class="h-stat"><div class="h-stat-val">4</div><div class="h-stat-lbl">Platformy (AM4/AM5/1700/1851)</div></div>
           <div class="h-stat"><div class="h-stat-val">8</div><div class="h-stat-lbl">Ocenianych zastosowań</div></div>
           <div class="h-stat"><div class="h-stat-val">6</div><div class="h-stat-lbl">Gier w symulatorze FPS</div></div>
@@ -972,15 +972,15 @@
           ['Zgodność Socket & RAM', 'Sprawdź gniazdo (AM4/AM5/LGA1700/1851) oraz typ pamięci (DDR4 vs DDR5).'],
           ['Sekcja VRM i sloty M.2', 'Mocne radiatory VRM zapewniają stabilność, a 2–3 sloty M.2 ułatwią rozbudowę dysków.']
         ],
-        sweet: 'Solidna płyta B650 / B850 / Z890 za 650–1050 zł z Wi-Fi i dobrym chłodzeniem VRM.',
-        trap: 'Płyta główna za 2200 zł nie dodaje klatek na sekundę względem dobrej płyty za 800 zł.'
+        sweet: 'Solidna płyta B650 / B850 / B860 za 600–950 zł z Wi-Fi i dobrym chłodzeniem VRM.',
+        trap: 'Płyta główna za 2300 zł nie dodaje klatek na sekundę względem dobrej płyty za 800 zł.'
       },
       gpu: {
         pts: [
           ['Pamięć VRAM', '8 GB to minimum do 1080p. 12–16 GB to standard 1440p/4K. 24–32 GB to baza dla lokalnych modeli AI (LLM).'],
           ['DLSS / FSR i Ray Tracing', 'NVIDIA prowadzi w Ray Tracingu, DLSS 4 i AI (CUDA). AMD oferuje świetną opłacalność w rasteryzacji.']
         ],
-        sweet: 'Arc B580 (budżet), RTX 5070 / RX 9070 XT (1440p), RTX 5080 / 5090 (4K Ultra & AI).',
+        sweet: 'Arc B580 / RTX 5060 (budżet), RX 9070 GRE / RTX 5070 / RX 9070 XT (1440p), RTX 5080 (4K). RTX 5090 kosztuje dziś ok. 30 tys. zł — 3× więcej niż na premierze.',
         trap: 'Sama ilość VRAM nie czyni karty szybką — liczy się moc rdzenia i przepustowość szyny pamięci.'
       },
       ram: {
@@ -988,7 +988,7 @@
           ['Dual Channel (2 kości)', 'Zawsze wybieraj zestaw 2 kości (sloty A2 i B2), aby podwoić przepustowość pamięci.'],
           ['Taktowanie i CL', 'Złoty środek dla DDR5 to 6000 MHz CL30 (z profilem EXPO/XMP). Dla DDR4: 3600 MHz CL16.']
         ],
-        sweet: '32 GB (2×16) DDR5 6000 MHz CL30 do gier; 64 GB do montażu 4K i pracy z AI.',
+        sweet: '32 GB (2×16) DDR5 6000 MHz CL30 do gier; 64 GB do montażu 4K i AI. Uwaga: przez niedobór pamięci (popyt na serwery AI) RAM podrożał w 2026 r. kilkukrotnie — 32 GB DDR5 to ok. 2000–2200 zł.',
         trap: 'Pamięć DDR5 7200+ MHz z wysokim opóźnieniem CL40 bywa wolniejsza lub niestabilna na AM5.'
       },
       ssd: {
@@ -1012,7 +1012,7 @@
           ['Powietrze vs AIO', 'Dwuwieżowe powietrze (Peerless Assassin / NH-D15) jest bezawaryjne. AIO 360mm lśni przy R9/i9 i w obudowach akwarium.'],
           ['Dopasowanie do TDP', 'Wydajność chłodzenia (W) musi przewyższać TDP procesora.']
         ],
-        sweet: 'Thermalright Peerless Assassin 120 SE (~179 zł) lub Arctic Liquid Freezer III 360 (~389 zł).',
+        sweet: 'Thermalright Peerless Assassin 120 SE (~190 zł) lub Arctic Liquid Freezer III 360 (~430 zł).',
         trap: 'Tanie chłodzenie wodne 120mm jest słabsze i głośniejsze od dobrego powietrza za 150 zł.'
       },
       case: {
@@ -1025,136 +1025,219 @@
       }
     };
 
+    // Ceny orientacyjne w zł: najniższe typowe ceny w polskich sklepach, grudzień 2026
+    // (zestawienia sklepów i serwisów, porównywarki). RAM, SSD i GPU mocno podrożały
+    // przez niedobór pamięci, więc ceny zmieniają się co tydzień.
+    const PRICES_DATE = 'grudzień 2026';
     const PARTS = {
       cpu: [
         // AM4
-        { id:'cpu-5600',    brand:'AMD',   name:'AMD Ryzen 5 5600',          price:469,  socket:'AM4',     cores:'6R/12W',  tdp:65,  power:78,  gaming:68, multi:56, perf:62 },
-        { id:'cpu-5700x3d', brand:'AMD',   name:'AMD Ryzen 7 5700X3D',       price:899,  socket:'AM4',     cores:'8R/16W',  tdp:105, power:105, gaming:86, multi:70, perf:78 },
+        { id:'cpu-5500',    brand:'AMD',   name:'AMD Ryzen 5 5500',          price:349,  socket:'AM4',     cores:'6R/12W',  tdp:65,  power:70,  gaming:60, multi:52, perf:56 },
+        { id:'cpu-5600',    brand:'AMD',   name:'AMD Ryzen 5 5600',          price:399,  socket:'AM4',     cores:'6R/12W',  tdp:65,  power:78,  gaming:68, multi:56, perf:62 },
+        { id:'cpu-5700x',   brand:'AMD',   name:'AMD Ryzen 7 5700X',         price:579,  socket:'AM4',     cores:'8R/16W',  tdp:65,  power:85,  gaming:71, multi:66, perf:68 },
+        { id:'cpu-5700x3d', brand:'AMD',   name:'AMD Ryzen 7 5700X3D',       price:849,  socket:'AM4',     cores:'8R/16W',  tdp:105, power:105, gaming:86, multi:70, perf:78 },
+        { id:'cpu-5800x3d', brand:'AMD',   name:'AMD Ryzen 7 5800X3D',       price:1199, socket:'AM4',     cores:'8R/16W',  tdp:105, power:110, gaming:88, multi:71, perf:80 },
+        { id:'cpu-5950x',   brand:'AMD',   name:'AMD Ryzen 9 5950X',         price:1499, socket:'AM4',     cores:'16R/32W', tdp:105, power:140, gaming:76, multi:86, perf:80 },
         // AM5
-        { id:'cpu-7500f',   brand:'AMD',   name:'AMD Ryzen 5 7500F',         price:679,  socket:'AM5',     cores:'6R/12W',  tdp:65,  power:80,  gaming:79, multi:64, perf:72 },
-        { id:'cpu-7600x',   brand:'AMD',   name:'AMD Ryzen 5 7600X',         price:849,  socket:'AM5',     cores:'6R/12W',  tdp:105, power:100, gaming:82, multi:68, perf:75 },
-        { id:'cpu-7700',    brand:'AMD',   name:'AMD Ryzen 7 7700',          price:1099, socket:'AM5',     cores:'8R/16W',  tdp:65,  power:88,  gaming:85, multi:78, perf:81 },
-        { id:'cpu-7800x3d', brand:'AMD',   name:'AMD Ryzen 7 7800X3D',       price:1749, socket:'AM5',     cores:'8R/16W',  tdp:120, power:110, gaming:96, multi:78, perf:89 },
-        { id:'cpu-7900x',   brand:'AMD',   name:'AMD Ryzen 9 7900X',         price:1599, socket:'AM5',     cores:'12R/24W', tdp:170, power:175, gaming:86, multi:91, perf:88 },
-        { id:'cpu-9600x',   brand:'AMD',   name:'AMD Ryzen 5 9600X',         price:1049, socket:'AM5',     cores:'6R/12W',  tdp:65,  power:82,  gaming:86, multi:72, perf:80 },
-        { id:'cpu-9700x',   brand:'AMD',   name:'AMD Ryzen 7 9700X',         price:1449, socket:'AM5',     cores:'8R/16W',  tdp:65,  power:88,  gaming:89, multi:83, perf:86 },
-        { id:'cpu-9800x3d', brand:'AMD',   name:'AMD Ryzen 7 9800X3D',       price:2199, socket:'AM5',     cores:'8R/16W',  tdp:120, power:122, gaming:100,multi:85, perf:95 },
-        { id:'cpu-9950x',   brand:'AMD',   name:'AMD Ryzen 9 9950X',         price:2699, socket:'AM5',     cores:'16R/32W', tdp:170, power:210, gaming:92, multi:100,perf:97 },
-        { id:'cpu-9950x3d', brand:'AMD',   name:'AMD Ryzen 9 9950X3D',       price:3299, socket:'AM5',     cores:'16R/32W', tdp:170, power:205, gaming:100,multi:100,perf:100 },
+        { id:'cpu-8400f',   brand:'AMD',   name:'AMD Ryzen 5 8400F',         price:449,  socket:'AM5',     cores:'6R/12W',  tdp:65,  power:75,  gaming:70, multi:60, perf:65 },
+        { id:'cpu-7500f',   brand:'AMD',   name:'AMD Ryzen 5 7500F',         price:549,  socket:'AM5',     cores:'6R/12W',  tdp:65,  power:80,  gaming:79, multi:64, perf:72 },
+        { id:'cpu-7600',    brand:'AMD',   name:'AMD Ryzen 5 7600',          price:649,  socket:'AM5',     cores:'6R/12W',  tdp:65,  power:82,  gaming:80, multi:65, perf:73 },
+        { id:'cpu-7600x',   brand:'AMD',   name:'AMD Ryzen 5 7600X',         price:699,  socket:'AM5',     cores:'6R/12W',  tdp:105, power:100, gaming:82, multi:68, perf:75 },
+        { id:'cpu-8600g',   brand:'AMD',   name:'AMD Ryzen 5 8600G (z iGPU)',price:799,  socket:'AM5',     cores:'6R/12W',  tdp:65,  power:80,  gaming:72, multi:63, perf:68 },
+        { id:'cpu-9600',    brand:'AMD',   name:'AMD Ryzen 5 9600',          price:799,  socket:'AM5',     cores:'6R/12W',  tdp:65,  power:80,  gaming:85, multi:71, perf:79 },
+        { id:'cpu-9600x',   brand:'AMD',   name:'AMD Ryzen 5 9600X',         price:864,  socket:'AM5',     cores:'6R/12W',  tdp:65,  power:82,  gaming:86, multi:72, perf:80 },
+        { id:'cpu-7700',    brand:'AMD',   name:'AMD Ryzen 7 7700',          price:899,  socket:'AM5',     cores:'8R/16W',  tdp:65,  power:88,  gaming:85, multi:78, perf:81 },
+        { id:'cpu-8700g',   brand:'AMD',   name:'AMD Ryzen 7 8700G (z iGPU)',price:1099, socket:'AM5',     cores:'8R/16W',  tdp:65,  power:88,  gaming:76, multi:74, perf:75 },
+        { id:'cpu-9700x',   brand:'AMD',   name:'AMD Ryzen 7 9700X',         price:1199, socket:'AM5',     cores:'8R/16W',  tdp:65,  power:88,  gaming:89, multi:83, perf:86 },
+        { id:'cpu-7900x',   brand:'AMD',   name:'AMD Ryzen 9 7900X',         price:1399, socket:'AM5',     cores:'12R/24W', tdp:170, power:175, gaming:86, multi:91, perf:88 },
+        { id:'cpu-7800x3d', brand:'AMD',   name:'AMD Ryzen 7 7800X3D',       price:1599, socket:'AM5',     cores:'8R/16W',  tdp:120, power:110, gaming:96, multi:78, perf:89 },
+        { id:'cpu-9900x',   brand:'AMD',   name:'AMD Ryzen 9 9900X',         price:1699, socket:'AM5',     cores:'12R/24W', tdp:120, power:160, gaming:89, multi:93, perf:91 },
+        { id:'cpu-9800x3d', brand:'AMD',   name:'AMD Ryzen 7 9800X3D',       price:1799, socket:'AM5',     cores:'8R/16W',  tdp:120, power:122, gaming:100,multi:85, perf:95 },
+        { id:'cpu-7950x',   brand:'AMD',   name:'AMD Ryzen 9 7950X',         price:1999, socket:'AM5',     cores:'16R/32W', tdp:170, power:220, gaming:88, multi:97, perf:93 },
+        { id:'cpu-9850x3d', brand:'AMD',   name:'AMD Ryzen 7 9850X3D',       price:2099, socket:'AM5',     cores:'8R/16W',  tdp:120, power:125, gaming:100,multi:86, perf:96 },
+        { id:'cpu-9950x',   brand:'AMD',   name:'AMD Ryzen 9 9950X',         price:2399, socket:'AM5',     cores:'16R/32W', tdp:170, power:210, gaming:92, multi:100,perf:97 },
+        { id:'cpu-9950x3d', brand:'AMD',   name:'AMD Ryzen 9 9950X3D',       price:2999, socket:'AM5',     cores:'16R/32W', tdp:170, power:205, gaming:100,multi:100,perf:100 },
         // LGA1700
-        { id:'cpu-12400f',  brand:'Intel', name:'Intel Core i5-12400F',      price:489,  socket:'LGA1700', cores:'6R/12W',  tdp:65,  power:80,  gaming:69, multi:58, perf:64 },
-        { id:'cpu-14400f',  brand:'Intel', name:'Intel Core i5-14400F',      price:699,  socket:'LGA1700', cores:'10R/16W', tdp:65,  power:95,  gaming:75, multi:71, perf:73 },
-        { id:'cpu-14600kf', brand:'Intel', name:'Intel Core i5-14600KF',     price:1049, socket:'LGA1700', cores:'14R/20W', tdp:125, power:165, gaming:85, multi:84, perf:84 },
-        { id:'cpu-14700k',  brand:'Intel', name:'Intel Core i7-14700K',      price:1599, socket:'LGA1700', cores:'20R/28W', tdp:125, power:220, gaming:90, multi:94, perf:92 },
-        { id:'cpu-14900k',  brand:'Intel', name:'Intel Core i9-14900K',      price:2199, socket:'LGA1700', cores:'24R/32W', tdp:125, power:255, gaming:93, multi:98, perf:95 },
+        { id:'cpu-12100f',  brand:'Intel', name:'Intel Core i3-12100F',      price:349,  socket:'LGA1700', cores:'4R/8W',   tdp:58,  power:60,  gaming:58, multi:40, perf:50 },
+        { id:'cpu-12400f',  brand:'Intel', name:'Intel Core i5-12400F',      price:449,  socket:'LGA1700', cores:'6R/12W',  tdp:65,  power:80,  gaming:69, multi:58, perf:64 },
+        { id:'cpu-14400f',  brand:'Intel', name:'Intel Core i5-14400F',      price:679,  socket:'LGA1700', cores:'10R/16W', tdp:65,  power:95,  gaming:75, multi:71, perf:73 },
+        { id:'cpu-13600kf', brand:'Intel', name:'Intel Core i5-13600KF',     price:899,  socket:'LGA1700', cores:'14R/20W', tdp:125, power:160, gaming:84, multi:82, perf:83 },
+        { id:'cpu-14600kf', brand:'Intel', name:'Intel Core i5-14600KF',     price:949,  socket:'LGA1700', cores:'14R/20W', tdp:125, power:165, gaming:85, multi:84, perf:84 },
+        { id:'cpu-14700kf', brand:'Intel', name:'Intel Core i7-14700KF',     price:1399, socket:'LGA1700', cores:'20R/28W', tdp:125, power:220, gaming:90, multi:94, perf:92 },
+        { id:'cpu-14700k',  brand:'Intel', name:'Intel Core i7-14700K',      price:1499, socket:'LGA1700', cores:'20R/28W', tdp:125, power:220, gaming:90, multi:94, perf:92 },
+        { id:'cpu-14900k',  brand:'Intel', name:'Intel Core i9-14900K',      price:1999, socket:'LGA1700', cores:'24R/32W', tdp:125, power:255, gaming:93, multi:98, perf:95 },
         // LGA1851
-        { id:'cpu-245k',    brand:'Intel', name:'Intel Core Ultra 5 245K',   price:1299, socket:'LGA1851', cores:'14R/14W', tdp:125, power:145, gaming:84, multi:85, perf:84 },
-        { id:'cpu-265k',    brand:'Intel', name:'Intel Core Ultra 7 265K',   price:1699, socket:'LGA1851', cores:'20R/20W', tdp:125, power:175, gaming:88, multi:95, perf:92 },
-        { id:'cpu-285k',    brand:'Intel', name:'Intel Core Ultra 9 285K',   price:2599, socket:'LGA1851', cores:'24R/24W', tdp:125, power:215, gaming:91, multi:100,perf:96 }
+        { id:'cpu-225f',    brand:'Intel', name:'Intel Core Ultra 5 225F',   price:749,  socket:'LGA1851', cores:'10R/10W', tdp:65,  power:95,  gaming:76, multi:72, perf:74 },
+        { id:'cpu-245kf',   brand:'Intel', name:'Intel Core Ultra 5 245KF',  price:999,  socket:'LGA1851', cores:'14R/14W', tdp:125, power:145, gaming:84, multi:85, perf:84 },
+        { id:'cpu-245k',    brand:'Intel', name:'Intel Core Ultra 5 245K',   price:1099, socket:'LGA1851', cores:'14R/14W', tdp:125, power:145, gaming:84, multi:85, perf:84 },
+        { id:'cpu-265kf',   brand:'Intel', name:'Intel Core Ultra 7 265KF',  price:1199, socket:'LGA1851', cores:'20R/20W', tdp:125, power:175, gaming:88, multi:95, perf:92 },
+        { id:'cpu-265k',    brand:'Intel', name:'Intel Core Ultra 7 265K',   price:1299, socket:'LGA1851', cores:'20R/20W', tdp:125, power:175, gaming:88, multi:95, perf:92 },
+        { id:'cpu-285k',    brand:'Intel', name:'Intel Core Ultra 9 285K',   price:2199, socket:'LGA1851', cores:'24R/24W', tdp:125, power:215, gaming:91, multi:100,perf:96 }
       ],
       mobo: [
         // AM4 DDR4
-        { id:'mb-b550m',    brand:'MSI',      name:'MSI B550M PRO-VDH WiFi',            price:449,  socket:'AM4',     ramType:'DDR4', ff:'mATX', white:false, vrm:'8+2',  power:35, perf:65 },
-        { id:'mb-b550tuf',  brand:'ASUS',     name:'ASUS TUF Gaming B550-PLUS WiFi II', price:589,  socket:'AM4',     ramType:'DDR4', ff:'ATX',  white:false, vrm:'10+2', power:40, perf:74 },
+        { id:'mb-a520m',    brand:'Gigabyte', name:'Gigabyte A520M K V2',               price:299,  socket:'AM4',     ramType:'DDR4', ff:'mATX', white:false, vrm:'4+2',  power:30, perf:55 },
+        { id:'mb-b550m',    brand:'MSI',      name:'MSI B550M PRO-VDH WiFi',            price:429,  socket:'AM4',     ramType:'DDR4', ff:'mATX', white:false, vrm:'8+2',  power:35, perf:65 },
+        { id:'mb-b550tuf',  brand:'ASUS',     name:'ASUS TUF Gaming B550-PLUS WiFi II', price:549,  socket:'AM4',     ramType:'DDR4', ff:'ATX',  white:false, vrm:'10+2', power:40, perf:74 },
+        { id:'mb-b550tom',  brand:'MSI',      name:'MSI MAG B550 TOMAHAWK MAX WiFi',    price:629,  socket:'AM4',     ramType:'DDR4', ff:'ATX',  white:false, vrm:'10+2', power:40, perf:77 },
+        { id:'mb-x570',     brand:'Gigabyte', name:'Gigabyte X570S AORUS ELITE AX',     price:799,  socket:'AM4',     ramType:'DDR4', ff:'ATX',  white:false, vrm:'12+2', power:45, perf:80 },
         // AM5 DDR5
-        { id:'mb-b650mhdv', brand:'ASRock',   name:'ASRock B650M-HDV/M.2',              price:479,  socket:'AM5',     ramType:'DDR5', ff:'mATX', white:false, vrm:'8+2',  power:38, perf:72 },
-        { id:'mb-b650gp',   brand:'MSI',      name:'MSI B650 GAMING PLUS WiFi',         price:699,  socket:'AM5',     ramType:'DDR5', ff:'ATX',  white:false, vrm:'12+2', power:42, perf:80 },
-        { id:'mb-b650aorus',brand:'Gigabyte', name:'Gigabyte B650 AORUS ELITE AX',      price:849,  socket:'AM5',     ramType:'DDR5', ff:'ATX',  white:false, vrm:'14+2', power:45, perf:85 },
-        { id:'mb-b850tom',  brand:'MSI',      name:'MSI MAG B850 TOMAHAWK MAX WiFi',    price:999,  socket:'AM5',     ramType:'DDR5', ff:'ATX',  white:false, vrm:'14+2', power:46, perf:90 },
+        { id:'mb-a620m',    brand:'ASRock',   name:'ASRock A620M-HDV/M.2+',             price:379,  socket:'AM5',     ramType:'DDR5', ff:'mATX', white:false, vrm:'6+2',  power:34, perf:64 },
+        { id:'mb-b650mhdv', brand:'ASRock',   name:'ASRock B650M-HDV/M.2',              price:449,  socket:'AM5',     ramType:'DDR5', ff:'mATX', white:false, vrm:'8+2',  power:38, perf:72 },
+        { id:'mb-b650mgp',  brand:'MSI',      name:'MSI B650M GAMING PLUS WiFi',        price:559,  socket:'AM5',     ramType:'DDR5', ff:'mATX', white:false, vrm:'8+2',  power:38, perf:76 },
+        { id:'mb-b650eagle',brand:'Gigabyte', name:'Gigabyte B650 EAGLE AX',            price:599,  socket:'AM5',     ramType:'DDR5', ff:'ATX',  white:false, vrm:'12+2', power:42, perf:79 },
+        { id:'mb-b650gp',   brand:'MSI',      name:'MSI B650 GAMING PLUS WiFi',         price:649,  socket:'AM5',     ramType:'DDR5', ff:'ATX',  white:false, vrm:'12+2', power:42, perf:80 },
+        { id:'mb-b650aorus',brand:'Gigabyte', name:'Gigabyte B650 AORUS ELITE AX',      price:749,  socket:'AM5',     ramType:'DDR5', ff:'ATX',  white:false, vrm:'14+2', power:45, perf:85 },
+        { id:'mb-b650tuf',  brand:'ASUS',     name:'ASUS TUF GAMING B650-PLUS WiFi',    price:799,  socket:'AM5',     ramType:'DDR5', ff:'ATX',  white:false, vrm:'12+2', power:44, perf:84 },
+        { id:'mb-b850gp',   brand:'MSI',      name:'MSI B850 GAMING PLUS WiFi',         price:799,  socket:'AM5',     ramType:'DDR5', ff:'ATX',  white:false, vrm:'12+2', power:44, perf:86 },
+        { id:'mb-b850mice', brand:'Gigabyte', name:'Gigabyte B850M AORUS ELITE WIFI6E ICE',price:849,socket:'AM5',    ramType:'DDR5', ff:'mATX', white:true,  vrm:'14+2', power:44, perf:87 },
+        { id:'mb-b850tom',  brand:'MSI',      name:'MSI MAG B850 TOMAHAWK MAX WiFi',    price:949,  socket:'AM5',     ramType:'DDR5', ff:'ATX',  white:false, vrm:'14+2', power:46, perf:90 },
+        { id:'mb-x870tuf',  brand:'ASUS',     name:'ASUS TUF GAMING X870-PLUS WiFi',    price:1199, socket:'AM5',     ramType:'DDR5', ff:'ATX',  white:false, vrm:'16+2', power:48, perf:93 },
         { id:'mb-x870ice',  brand:'Gigabyte', name:'Gigabyte X870 AORUS ELITE WIFI7 ICE',price:1299,socket:'AM5',     ramType:'DDR5', ff:'ATX',  white:true,  vrm:'16+2', power:50, perf:95 },
-        { id:'mb-x870erog', brand:'ASUS',     name:'ASUS ROG STRIX X870E-E GAMING WiFi',price:1999, socket:'AM5',     ramType:'DDR5', ff:'ATX',  white:false, vrm:'18+2', power:55, perf:100 },
+        { id:'mb-x870erog', brand:'ASUS',     name:'ASUS ROG STRIX X870E-E GAMING WiFi',price:2199, socket:'AM5',     ramType:'DDR5', ff:'ATX',  white:false, vrm:'18+2', power:55, perf:100 },
+        { id:'mb-x870etai', brand:'ASRock',   name:'ASRock X870E Taichi',               price:2399, socket:'AM5',     ramType:'DDR5', ff:'ATX',  white:false, vrm:'24+2', power:56, perf:100 },
         // LGA1700
-        { id:'mb-b760d4',   brand:'Gigabyte', name:'Gigabyte B760M DS3H DDR4',          price:429,  socket:'LGA1700', ramType:'DDR4', ff:'mATX', white:false, vrm:'8+1',  power:36, perf:66 },
+        { id:'mb-h610m',    brand:'ASUS',     name:'ASUS PRIME H610M-E D4',             price:349,  socket:'LGA1700', ramType:'DDR4', ff:'mATX', white:false, vrm:'6+1',  power:32, perf:58 },
+        { id:'mb-b760d4',   brand:'Gigabyte', name:'Gigabyte B760M DS3H DDR4',          price:449,  socket:'LGA1700', ramType:'DDR4', ff:'mATX', white:false, vrm:'8+1',  power:36, perf:66 },
+        { id:'mb-b760gpd4', brand:'MSI',      name:'MSI B760 GAMING PLUS WiFi DDR4',    price:599,  socket:'LGA1700', ramType:'DDR4', ff:'ATX',  white:false, vrm:'12+1', power:40, perf:74 },
         { id:'mb-b760d5',   brand:'MSI',      name:'MSI PRO B760-P WiFi DDR5',          price:649,  socket:'LGA1700', ramType:'DDR5', ff:'ATX',  white:false, vrm:'12+1', power:42, perf:78 },
-        { id:'mb-z790tom',  brand:'MSI',      name:'MSI MAG Z790 TOMAHAWK WiFi DDR5',   price:949,  socket:'LGA1700', ramType:'DDR5', ff:'ATX',  white:false, vrm:'16+1', power:48, perf:90 },
+        { id:'mb-b760aorus',brand:'Gigabyte', name:'Gigabyte B760 AORUS ELITE AX DDR5', price:849,  socket:'LGA1700', ramType:'DDR5', ff:'ATX',  white:false, vrm:'12+1', power:44, perf:84 },
+        { id:'mb-z790tom',  brand:'MSI',      name:'MSI MAG Z790 TOMAHAWK WiFi DDR5',   price:999,  socket:'LGA1700', ramType:'DDR5', ff:'ATX',  white:false, vrm:'16+1', power:48, perf:90 },
+        { id:'mb-z790rog',  brand:'ASUS',     name:'ASUS ROG STRIX Z790-E GAMING WiFi II',price:1899,socket:'LGA1700',ramType:'DDR5', ff:'ATX',  white:false, vrm:'18+1', power:54, perf:98 },
         // LGA1851
-        { id:'mb-z890p',    brand:'MSI',      name:'MSI PRO Z890-P WiFi',               price:999,  socket:'LGA1851', ramType:'DDR5', ff:'ATX',  white:false, vrm:'14+2', power:46, perf:88 },
+        { id:'mb-b860m',    brand:'MSI',      name:'MSI PRO B860M-A WiFi',              price:599,  socket:'LGA1851', ramType:'DDR5', ff:'mATX', white:false, vrm:'10+1', power:40, perf:78 },
+        { id:'mb-b860eagle',brand:'Gigabyte', name:'Gigabyte B860 EAGLE WIFI6E',        price:699,  socket:'LGA1851', ramType:'DDR5', ff:'ATX',  white:false, vrm:'12+1', power:42, perf:82 },
+        { id:'mb-b860tuf',  brand:'ASUS',     name:'ASUS TUF GAMING B860-PLUS WiFi',    price:799,  socket:'LGA1851', ramType:'DDR5', ff:'ATX',  white:false, vrm:'14+1', power:44, perf:85 },
+        { id:'mb-z890p',    brand:'MSI',      name:'MSI PRO Z890-P WiFi',               price:949,  socket:'LGA1851', ramType:'DDR5', ff:'ATX',  white:false, vrm:'14+2', power:46, perf:88 },
         { id:'mb-z890a',    brand:'ASUS',     name:'ASUS ROG STRIX Z890-A GAMING WiFi', price:1599, socket:'LGA1851', ramType:'DDR5', ff:'ATX',  white:true,  vrm:'16+2', power:52, perf:96 },
-        { id:'mb-z890mast', brand:'Gigabyte', name:'Gigabyte Z890 AORUS MASTER',        price:2199, socket:'LGA1851', ramType:'DDR5', ff:'ATX',  white:false, vrm:'18+2', power:56, perf:100 }
+        { id:'mb-z890mast', brand:'Gigabyte', name:'Gigabyte Z890 AORUS MASTER',        price:2399, socket:'LGA1851', ramType:'DDR5', ff:'ATX',  white:false, vrm:'18+2', power:56, perf:100 }
       ],
       gpu: [
         // Budżet / 1080p
-        { id:'gpu-6600',    brand:'AMD',    name:'Radeon RX 6600 8GB',        price:899,   vram:8,  fans:2, lenMm:235, power:132, gaming:44, work:38, perf:44 },
-        { id:'gpu-b580',    brand:'Intel',  name:'Intel Arc B580 12GB',       price:1199,  vram:12, fans:2, lenMm:272, power:190, gaming:58, work:56, perf:58 },
-        { id:'gpu-4060',    brand:'NVIDIA', name:'RTX 4060 8GB',              price:1299,  vram:8,  fans:2, lenMm:242, power:115, gaming:56, work:54, perf:56 },
-        { id:'gpu-7600xt',  brand:'AMD',    name:'Radeon RX 7600 XT 16GB',    price:1449,  vram:16, fans:2, lenMm:268, power:190, gaming:60, work:55, perf:60 },
-        { id:'gpu-5060',    brand:'NVIDIA', name:'RTX 5060 8GB',              price:1499,  vram:8,  fans:2, lenMm:245, power:145, gaming:64, work:60, perf:64 },
+        { id:'gpu-3050',    brand:'NVIDIA', name:'RTX 3050 6GB',              price:999,   vram:6,  fans:2, lenMm:200, power:70,  gaming:32, work:30, perf:32 },
+        { id:'gpu-6600',    brand:'AMD',    name:'Radeon RX 6600 8GB',        price:1199,  vram:8,  fans:2, lenMm:235, power:132, gaming:44, work:38, perf:44 },
+        { id:'gpu-b570',    brand:'Intel',  name:'Intel Arc B570 10GB',       price:1299,  vram:10, fans:2, lenMm:250, power:150, gaming:51, work:48, perf:51 },
+        { id:'gpu-5050',    brand:'NVIDIA', name:'RTX 5050 8GB',              price:1599,  vram:8,  fans:2, lenMm:230, power:130, gaming:50, work:48, perf:50 },
+        { id:'gpu-b580',    brand:'Intel',  name:'Intel Arc B580 12GB',       price:1599,  vram:12, fans:2, lenMm:272, power:190, gaming:58, work:56, perf:58 },
+        { id:'gpu-4060',    brand:'NVIDIA', name:'RTX 4060 8GB',              price:1799,  vram:8,  fans:2, lenMm:242, power:115, gaming:56, work:54, perf:56 },
+        { id:'gpu-7600xt',  brand:'AMD',    name:'Radeon RX 7600 XT 16GB',    price:1899,  vram:16, fans:2, lenMm:268, power:190, gaming:60, work:55, perf:60 },
+        { id:'gpu-5060',    brand:'NVIDIA', name:'RTX 5060 8GB',              price:1999,  vram:8,  fans:2, lenMm:245, power:145, gaming:64, work:60, perf:64 },
+        { id:'gpu-9060xt8', brand:'AMD',    name:'Radeon RX 9060 XT 8GB',     price:2499,  vram:8,  fans:2, lenMm:250, power:150, gaming:66, work:58, perf:65 },
+        { id:'gpu-5060ti8', brand:'NVIDIA', name:'RTX 5060 Ti 8GB',           price:2569,  vram:8,  fans:2, lenMm:255, power:170, gaming:70, work:68, perf:70 },
         // Średnia / 1440p
-        { id:'gpu-5060ti',  brand:'NVIDIA', name:'RTX 5060 Ti 16GB',          price:2099,  vram:16, fans:2, lenMm:265, power:180, gaming:73, work:77, perf:74 },
-        { id:'gpu-7700xt',  brand:'AMD',    name:'Radeon RX 7700 XT 12GB',    price:1849,  vram:12, fans:2, lenMm:280, power:245, gaming:71, work:62, perf:70 },
-        { id:'gpu-7800xt',  brand:'AMD',    name:'Radeon RX 7800 XT 16GB',    price:2199,  vram:16, fans:3, lenMm:305, power:263, gaming:77, work:68, perf:76 },
-        { id:'gpu-4070s',   brand:'NVIDIA', name:'RTX 4070 Super 12GB',       price:2699,  vram:12, fans:2, lenMm:267, power:220, gaming:81, work:78, perf:81 },
-        { id:'gpu-9070',    brand:'AMD',    name:'Radeon RX 9070 16GB',       price:2699,  vram:16, fans:3, lenMm:300, power:220, gaming:84, work:74, perf:83 },
-        { id:'gpu-5070',    brand:'NVIDIA', name:'RTX 5070 12GB',             price:2849,  vram:12, fans:2, lenMm:295, power:250, gaming:85, work:82, perf:85 },
+        { id:'gpu-9060xt16',brand:'AMD',    name:'Radeon RX 9060 XT 16GB',    price:2799,  vram:16, fans:2, lenMm:260, power:160, gaming:69, work:63, perf:68 },
+        { id:'gpu-7700xt',  brand:'AMD',    name:'Radeon RX 7700 XT 12GB',    price:2399,  vram:12, fans:2, lenMm:280, power:245, gaming:71, work:62, perf:70 },
+        { id:'gpu-7800xt',  brand:'AMD',    name:'Radeon RX 7800 XT 16GB',    price:2899,  vram:16, fans:3, lenMm:305, power:263, gaming:77, work:68, perf:76 },
+        { id:'gpu-9070gre', brand:'AMD',    name:'Radeon RX 9070 GRE 12GB',   price:2999,  vram:12, fans:3, lenMm:290, power:220, gaming:79, work:70, perf:78 },
+        { id:'gpu-5060ti',  brand:'NVIDIA', name:'RTX 5060 Ti 16GB',          price:3399,  vram:16, fans:2, lenMm:265, power:180, gaming:73, work:77, perf:74 },
+        { id:'gpu-9070',    brand:'AMD',    name:'Radeon RX 9070 16GB',       price:3499,  vram:16, fans:3, lenMm:300, power:220, gaming:84, work:74, perf:83 },
+        { id:'gpu-5070',    brand:'NVIDIA', name:'RTX 5070 12GB',             price:3699,  vram:12, fans:2, lenMm:295, power:250, gaming:85, work:82, perf:85 },
+        { id:'gpu-4070s',   brand:'NVIDIA', name:'RTX 4070 Super 12GB',       price:3799,  vram:12, fans:2, lenMm:267, power:220, gaming:81, work:78, perf:81 },
         // Wysoka / 1440p Ultra & 4K
-        { id:'gpu-9070xt',  brand:'AMD',    name:'Radeon RX 9070 XT 16GB',    price:3099,  vram:16, fans:3, lenMm:318, power:304, gaming:89, work:78, perf:88 },
-        { id:'gpu-4070tis', brand:'NVIDIA', name:'RTX 4070 Ti Super 16GB',    price:3599,  vram:16, fans:3, lenMm:315, power:285, gaming:88, work:86, perf:88 },
-        { id:'gpu-5070ti',  brand:'NVIDIA', name:'RTX 5070 Ti 16GB',          price:3899,  vram:16, fans:3, lenMm:325, power:300, gaming:92, work:90, perf:92 },
-        { id:'gpu-7900xtx', brand:'AMD',    name:'Radeon RX 7900 XTX 24GB',   price:4099,  vram:24, fans:3, lenMm:330, power:355, gaming:91, work:82, perf:90 },
-        { id:'gpu-4080s',   brand:'NVIDIA', name:'RTX 4080 Super 16GB',       price:4599,  vram:16, fans:3, lenMm:336, power:320, gaming:93, work:91, perf:93 },
-        { id:'gpu-5080',    brand:'NVIDIA', name:'RTX 5080 16GB',             price:5199,  vram:16, fans:3, lenMm:336, power:360, gaming:96, work:94, perf:96 },
+        { id:'gpu-9070xt',  brand:'AMD',    name:'Radeon RX 9070 XT 16GB',    price:4199,  vram:16, fans:3, lenMm:318, power:304, gaming:89, work:78, perf:88 },
+        { id:'gpu-4070tis', brand:'NVIDIA', name:'RTX 4070 Ti Super 16GB',    price:4799,  vram:16, fans:3, lenMm:315, power:285, gaming:88, work:86, perf:88 },
+        { id:'gpu-5070ti',  brand:'NVIDIA', name:'RTX 5070 Ti 16GB',          price:4999,  vram:16, fans:3, lenMm:325, power:300, gaming:92, work:90, perf:92 },
+        { id:'gpu-7900xtx', brand:'AMD',    name:'Radeon RX 7900 XTX 24GB',   price:5299,  vram:24, fans:3, lenMm:330, power:355, gaming:91, work:82, perf:90 },
+        { id:'gpu-4080s',   brand:'NVIDIA', name:'RTX 4080 Super 16GB',       price:6499,  vram:16, fans:3, lenMm:336, power:320, gaming:93, work:91, perf:93 },
+        { id:'gpu-5080',    brand:'NVIDIA', name:'RTX 5080 16GB',             price:7999,  vram:16, fans:3, lenMm:336, power:360, gaming:96, work:94, perf:96 },
         // Flagowe / 4K & AI
-        { id:'gpu-4090',    brand:'NVIDIA', name:'RTX 4090 24GB',             price:8499,  vram:24, fans:3, lenMm:340, power:450, gaming:97, work:98, perf:98 },
-        { id:'gpu-5090',    brand:'NVIDIA', name:'RTX 5090 32GB',             price:10499, vram:32, fans:3, lenMm:358, power:575, gaming:100,work:100,perf:100 }
+        { id:'gpu-4090',    brand:'NVIDIA', name:'RTX 4090 24GB',             price:14999, vram:24, fans:3, lenMm:340, power:450, gaming:97, work:98, perf:98 },
+        { id:'gpu-5090',    brand:'NVIDIA', name:'RTX 5090 32GB',             price:29999, vram:32, fans:3, lenMm:358, power:575, gaming:100,work:100,perf:100 }
       ],
       ram: [
         // DDR4
-        { id:'ram-d4-16',   brand:'Kingston',name:'Kingston Fury Beast 16GB (2x8) 3200 CL16', price:159, type:'DDR4', cap:16, speed:3200, cl:16, sticks:2, rgb:false, white:false, power:6,  perf:58 },
-        { id:'ram-d4-32',   brand:'G.Skill', name:'G.Skill Ripjaws V 32GB (2x16) 3600 CL16',  price:289, type:'DDR4', cap:32, speed:3600, cl:16, sticks:2, rgb:false, white:false, power:8,  perf:72 },
-        { id:'ram-d4-32rgb',brand:'Corsair', name:'Corsair Vengeance RGB Pro 32GB 3600 CL18', price:339, type:'DDR4', cap:32, speed:3600, cl:18, sticks:2, rgb:true,  white:false, power:9,  perf:71 },
-        { id:'ram-d4-64',   brand:'Kingston',name:'Kingston Fury 64GB (2x32) 3200 CL16',      price:529, type:'DDR4', cap:64, speed:3200, cl:16, sticks:2, rgb:false, white:false, power:12, perf:78 },
+        { id:'ram-d4-16',   brand:'Kingston',name:'Kingston Fury Beast 16GB (2x8) 3200 CL16', price:549, type:'DDR4', cap:16, speed:3200, cl:16, sticks:2, rgb:false, white:false, power:6,  perf:58 },
+        { id:'ram-d4-16gs', brand:'G.Skill', name:'G.Skill Aegis 16GB (2x8) 3200 CL16',       price:519, type:'DDR4', cap:16, speed:3200, cl:16, sticks:2, rgb:false, white:false, power:6,  perf:57 },
+        { id:'ram-d4-32',   brand:'G.Skill', name:'G.Skill Ripjaws V 32GB (2x16) 3600 CL16',  price:999, type:'DDR4', cap:32, speed:3600, cl:16, sticks:2, rgb:false, white:false, power:8,  perf:72 },
+        { id:'ram-d4-32pat',brand:'Patriot', name:'Patriot Viper 4 32GB (2x16) 3200 CL16',    price:899, type:'DDR4', cap:32, speed:3200, cl:16, sticks:2, rgb:false, white:false, power:8,  perf:69 },
+        { id:'ram-d4-32rgb',brand:'Corsair', name:'Corsair Vengeance RGB Pro 32GB 3600 CL18', price:1099,type:'DDR4', cap:32, speed:3600, cl:18, sticks:2, rgb:true,  white:false, power:9,  perf:71 },
+        { id:'ram-d4-64',   brand:'Kingston',name:'Kingston Fury 64GB (2x32) 3200 CL16',      price:1999,type:'DDR4', cap:64, speed:3200, cl:16, sticks:2, rgb:false, white:false, power:12, perf:78 },
         // DDR5
-        { id:'ram-d5-16',   brand:'Crucial', name:'Crucial Pro 16GB (2x8) 5600 CL40',         price:229, type:'DDR5', cap:16, speed:5600, cl:40, sticks:2, rgb:false, white:false, power:8,  perf:68 },
-        { id:'ram-d5-32lex',brand:'Lexar',   name:'Lexar Ares RGB 32GB (2x16) 6000 CL30',     price:449, type:'DDR5', cap:32, speed:6000, cl:30, sticks:2, rgb:true,  white:false, power:11, perf:88 },
-        { id:'ram-d5-32wh', brand:'Corsair', name:'Corsair Vengeance RGB White 32GB 6000 CL30',price:499,type:'DDR5', cap:32, speed:6000, cl:30, sticks:2, rgb:true,  white:true,  power:11, perf:89 },
-        { id:'ram-d5-32gs', brand:'G.Skill', name:'G.Skill Trident Z5 RGB 32GB 6400 CL32',    price:549, type:'DDR5', cap:32, speed:6400, cl:32, sticks:2, rgb:true,  white:false, power:12, perf:92 },
-        { id:'ram-d5-48',   brand:'G.Skill', name:'G.Skill Trident Z5 48GB (2x24) 7200 CL34', price:849, type:'DDR5', cap:48, speed:7200, cl:34, sticks:2, rgb:true,  white:false, power:14, perf:95 },
-        { id:'ram-d5-64',   brand:'Kingston',name:'Kingston Fury Renegade 64GB 6000 CL30',    price:899, type:'DDR5', cap:64, speed:6000, cl:30, sticks:2, rgb:true,  white:false, power:16, perf:97 },
-        { id:'ram-d5-96',   brand:'Corsair', name:'Corsair Dominator Titanium 96GB 6000 CL30',price:1599,type:'DDR5', cap:96, speed:6000, cl:30, sticks:2, rgb:true,  white:false, power:18, perf:100 }
+        { id:'ram-d5-16',   brand:'Crucial', name:'Crucial Pro 16GB (2x8) 5600 CL40',         price:999, type:'DDR5', cap:16, speed:5600, cl:40, sticks:2, rgb:false, white:false, power:8,  perf:68 },
+        { id:'ram-d5-16k',  brand:'Kingston',name:'Kingston Fury Beast 16GB (2x8) 6000 CL30', price:1149,type:'DDR5', cap:16, speed:6000, cl:30, sticks:2, rgb:false, white:false, power:8,  perf:74 },
+        { id:'ram-d5-32cr', brand:'Crucial', name:'Crucial Pro 32GB (2x16) 5600 CL46',        price:1999,type:'DDR5', cap:32, speed:5600, cl:46, sticks:2, rgb:false, white:false, power:10, perf:80 },
+        { id:'ram-d5-32kb', brand:'Kingston',name:'Kingston Fury Beast 32GB (2x16) 6000 CL36',price:2049,type:'DDR5', cap:32, speed:6000, cl:36, sticks:2, rgb:false, white:false, power:11, perf:85 },
+        { id:'ram-d5-32lex',brand:'Lexar',   name:'Lexar Ares RGB 32GB (2x16) 6000 CL30',     price:2099,type:'DDR5', cap:32, speed:6000, cl:30, sticks:2, rgb:true,  white:false, power:11, perf:88 },
+        { id:'ram-d5-32wh', brand:'Corsair', name:'Corsair Vengeance RGB White 32GB 6000 CL30',price:2299,type:'DDR5',cap:32, speed:6000, cl:30, sticks:2, rgb:true,  white:true,  power:11, perf:89 },
+        { id:'ram-d5-32gs', brand:'G.Skill', name:'G.Skill Trident Z5 RGB 32GB 6400 CL32',    price:2399,type:'DDR5', cap:32, speed:6400, cl:32, sticks:2, rgb:true,  white:false, power:12, perf:92 },
+        { id:'ram-d5-32-8k',brand:'G.Skill', name:'G.Skill Trident Z5 RGB 32GB 8000 CL38',    price:2799,type:'DDR5', cap:32, speed:8000, cl:38, sticks:2, rgb:true,  white:false, power:13, perf:93 },
+        { id:'ram-d5-48',   brand:'G.Skill', name:'G.Skill Trident Z5 48GB (2x24) 7200 CL34', price:3399,type:'DDR5', cap:48, speed:7200, cl:34, sticks:2, rgb:true,  white:false, power:14, perf:95 },
+        { id:'ram-d5-64',   brand:'Kingston',name:'Kingston Fury Renegade 64GB 6000 CL30',    price:4199,type:'DDR5', cap:64, speed:6000, cl:30, sticks:2, rgb:true,  white:false, power:16, perf:97 },
+        { id:'ram-d5-96',   brand:'Corsair', name:'Corsair Dominator Titanium 96GB 6000 CL30',price:6499,type:'DDR5', cap:96, speed:6000, cl:30, sticks:2, rgb:true,  white:false, power:18, perf:100 }
       ],
       ssd: [
-        { id:'ssd-sn580',  brand:'WD',      name:'WD Blue SN580 500GB Gen4',          price:189,  capTb:0.5, gen:'Gen4', read:4150,  power:4,  perf:64 },
-        { id:'ssd-nm790-1',brand:'Lexar',   name:'Lexar NM790 1TB Gen4',              price:289,  capTb:1,   gen:'Gen4', read:7400,  power:5,  perf:82 },
-        { id:'ssd-sn850x', brand:'WD',      name:'WD Black SN850X 1TB Gen4',          price:369,  capTb:1,   gen:'Gen4', read:7300,  power:6,  perf:85 },
-        { id:'ssd-kc3000', brand:'Kingston',name:'Kingston KC3000 2TB Gen4',          price:559,  capTb:2,   gen:'Gen4', read:7000,  power:7,  perf:88 },
-        { id:'ssd-990-2',  brand:'Samsung', name:'Samsung 990 Pro 2TB Gen4',          price:669,  capTb:2,   gen:'Gen4', read:7450,  power:7,  perf:92 },
-        { id:'ssd-t705-2', brand:'Crucial', name:'Crucial T705 2TB Gen5',             price:1199, capTb:2,   gen:'Gen5', read:14500, power:11, perf:98 },
-        { id:'ssd-nm790-4',brand:'Lexar',   name:'Lexar NM790 4TB Gen4',              price:1049, capTb:4,   gen:'Gen4', read:7400,  power:7,  perf:93 },
-        { id:'ssd-990-4',  brand:'Samsung', name:'Samsung 990 Pro 4TB Gen4',          price:1299, capTb:4,   gen:'Gen4', read:7450,  power:8,  perf:96 },
-        { id:'ssd-mp700-4',brand:'Corsair', name:'Corsair MP700 Pro 4TB Gen5',        price:1999, capTb:4,   gen:'Gen5', read:12400, power:12, perf:100 }
+        { id:'ssd-p3-1',   brand:'Crucial', name:'Crucial P3 1TB Gen3',               price:549,  capTb:1,   gen:'Gen3', read:3500,  power:4,  perf:66 },
+        { id:'ssd-sn580',  brand:'WD',      name:'WD Blue SN580 500GB Gen4',          price:399,  capTb:0.5, gen:'Gen4', read:4150,  power:4,  perf:64 },
+        { id:'ssd-p310-1', brand:'Crucial', name:'Crucial P310 1TB Gen4',             price:599,  capTb:1,   gen:'Gen4', read:7100,  power:4,  perf:79 },
+        { id:'ssd-l860-1', brand:'ADATA',   name:'ADATA Legend 860 1TB Gen4',         price:679,  capTb:1,   gen:'Gen4', read:6000,  power:5,  perf:77 },
+        { id:'ssd-nm790-1',brand:'Lexar',   name:'Lexar NM790 1TB Gen4',              price:799,  capTb:1,   gen:'Gen4', read:7400,  power:5,  perf:82 },
+        { id:'ssd-sn7100', brand:'Sandisk', name:'Sandisk WD Black SN7100 1TB Gen4',  price:869,  capTb:1,   gen:'Gen4', read:7250,  power:5,  perf:84 },
+        { id:'ssd-sn850x', brand:'WD',      name:'WD Black SN850X 1TB Gen4',          price:899,  capTb:1,   gen:'Gen4', read:7300,  power:6,  perf:85 },
+        { id:'ssd-990-1',  brand:'Samsung', name:'Samsung 990 Pro 1TB Gen4',          price:999,  capTb:1,   gen:'Gen4', read:7450,  power:6,  perf:86 },
+        { id:'ssd-nm790-2',brand:'Lexar',   name:'Lexar NM790 2TB Gen4',              price:1399, capTb:2,   gen:'Gen4', read:7400,  power:6,  perf:88 },
+        { id:'ssd-kc3000', brand:'Kingston',name:'Kingston KC3000 2TB Gen4',          price:1649, capTb:2,   gen:'Gen4', read:7000,  power:7,  perf:88 },
+        { id:'ssd-sn850x2',brand:'WD',      name:'WD Black SN850X 2TB Gen4',          price:1699, capTb:2,   gen:'Gen4', read:7300,  power:7,  perf:91 },
+        { id:'ssd-990-2',  brand:'Samsung', name:'Samsung 990 Pro 2TB Gen4',          price:1799, capTb:2,   gen:'Gen4', read:7450,  power:7,  perf:92 },
+        { id:'ssd-9100-2', brand:'Samsung', name:'Samsung 9100 Pro 2TB Gen5',         price:2399, capTb:2,   gen:'Gen5', read:14700, power:10, perf:98 },
+        { id:'ssd-t705-2', brand:'Crucial', name:'Crucial T705 2TB Gen5',             price:2499, capTb:2,   gen:'Gen5', read:14500, power:11, perf:98 },
+        { id:'ssd-nm790-4',brand:'Lexar',   name:'Lexar NM790 4TB Gen4',              price:2799, capTb:4,   gen:'Gen4', read:7400,  power:7,  perf:93 },
+        { id:'ssd-990-4',  brand:'Samsung', name:'Samsung 990 Pro 4TB Gen4',          price:3499, capTb:4,   gen:'Gen4', read:7450,  power:8,  perf:96 },
+        { id:'ssd-mp700-4',brand:'Corsair', name:'Corsair MP700 Pro 4TB Gen5',        price:4499, capTb:4,   gen:'Gen5', read:12400, power:12, perf:100 }
       ],
       psu: [
-        { id:'psu-550',    brand:'MSI',       name:'MSI MAG A550BN 550W Bronze',          price:219,  watt:550,  cert:'80+ Bronze',   atx3:false, white:false, perf:55 },
-        { id:'psu-600',    brand:'Endorfy',   name:'Endorfy Vero L5 600W Bronze',         price:249,  watt:600,  cert:'80+ Bronze',   atx3:false, white:false, perf:60 },
-        { id:'psu-650',    brand:'Seasonic',  name:'Seasonic G12 GC 650W Gold',           price:329,  watt:650,  cert:'80+ Gold',     atx3:false, white:false, perf:70 },
-        { id:'psu-750',    brand:'MSI',       name:'MSI MAG A750GL 750W Gold ATX 3.0',    price:429,  watt:750,  cert:'80+ Gold',     atx3:true,  white:false, perf:82 },
-        { id:'psu-850',    brand:'Corsair',   name:'Corsair RM850x 850W Gold ATX 3.1',    price:599,  watt:850,  cert:'80+ Gold',     atx3:true,  white:false, perf:90 },
-        { id:'psu-850wh',  brand:'Lian Li',   name:'Lian Li EDGE 850W White Gold ATX 3.1',price:649,  watt:850,  cert:'80+ Gold',     atx3:true,  white:true,  perf:92 },
-        { id:'psu-1000g',  brand:'be quiet!', name:'be quiet! Pure Power 12 M 1000W Gold',price:689,  watt:1000, cert:'80+ Gold',     atx3:true,  white:false, perf:94 },
-        { id:'psu-1000p',  brand:'Seasonic',  name:'Seasonic Vertex PX-1000 Platinum',    price:999,  watt:1000, cert:'80+ Platinum', atx3:true,  white:false, perf:98 },
-        { id:'psu-1200p',  brand:'Corsair',   name:'Corsair HX1200i 1200W Platinum',      price:1149, watt:1200, cert:'80+ Platinum', atx3:true,  white:false, perf:100 }
+        { id:'psu-550',    brand:'MSI',       name:'MSI MAG A550BN 550W Bronze',          price:229,  watt:550,  cert:'80+ Bronze',   atx3:false, white:false, perf:55 },
+        { id:'psu-600',    brand:'Endorfy',   name:'Endorfy Vero L5 600W Bronze',         price:259,  watt:600,  cert:'80+ Bronze',   atx3:false, white:false, perf:60 },
+        { id:'psu-650b',   brand:'Cooler Master',name:'Cooler Master MWE 650 Bronze V3',  price:279,  watt:650,  cert:'80+ Bronze',   atx3:true,  white:false, perf:63 },
+        { id:'psu-650',    brand:'Seasonic',  name:'Seasonic G12 GC 650W Gold',           price:349,  watt:650,  cert:'80+ Gold',     atx3:false, white:false, perf:70 },
+        { id:'psu-750',    brand:'MSI',       name:'MSI MAG A750GL 750W Gold ATX 3.0',    price:449,  watt:750,  cert:'80+ Gold',     atx3:true,  white:false, perf:82 },
+        { id:'psu-750e',   brand:'Endorfy',   name:'Endorfy Supremo FM5 750W Gold',       price:449,  watt:750,  cert:'80+ Gold',     atx3:true,  white:false, perf:83 },
+        { id:'psu-750rm',  brand:'Corsair',   name:'Corsair RM750e 750W Gold ATX 3.1',    price:469,  watt:750,  cert:'80+ Gold',     atx3:true,  white:false, perf:84 },
+        { id:'psu-750bq',  brand:'be quiet!', name:'be quiet! Pure Power 12 M 750W Gold', price:499,  watt:750,  cert:'80+ Gold',     atx3:true,  white:false, perf:85 },
+        { id:'psu-850msi', brand:'MSI',       name:'MSI MAG A850GL 850W Gold ATX 3.1',    price:529,  watt:850,  cert:'80+ Gold',     atx3:true,  white:false, perf:87 },
+        { id:'psu-850',    brand:'Corsair',   name:'Corsair RM850x 850W Gold ATX 3.1',    price:649,  watt:850,  cert:'80+ Gold',     atx3:true,  white:false, perf:90 },
+        { id:'psu-850wh',  brand:'Lian Li',   name:'Lian Li EDGE 850W White Gold ATX 3.1',price:699,  watt:850,  cert:'80+ Gold',     atx3:true,  white:true,  perf:92 },
+        { id:'psu-1000g',  brand:'be quiet!', name:'be quiet! Pure Power 12 M 1000W Gold',price:749,  watt:1000, cert:'80+ Gold',     atx3:true,  white:false, perf:94 },
+        { id:'psu-1000p',  brand:'Seasonic',  name:'Seasonic Vertex PX-1000 Platinum',    price:1099, watt:1000, cert:'80+ Platinum', atx3:true,  white:false, perf:98 },
+        { id:'psu-1200p',  brand:'Corsair',   name:'Corsair HX1200i 1200W Platinum',      price:1299, watt:1200, cert:'80+ Platinum', atx3:true,  white:false, perf:100 },
+        { id:'psu-1000t',  brand:'be quiet!', name:'be quiet! Dark Power 13 1000W Titanium',price:1449,watt:1000,cert:'80+ Titanium', atx3:true,  white:false, perf:99 },
+        { id:'psu-1500p',  brand:'Corsair',   name:'Corsair HX1500i 1500W Platinum',      price:1799, watt:1500, cert:'80+ Platinum', atx3:true,  white:false, perf:100 }
       ],
       cooler: [
-        { id:'clr-fera5',  brand:'Endorfy',      name:'Endorfy Fera 5 (Air)',               price:129,  type:'air1',   maxTdp:160, quiet:84, power:5,  white:false, perf:66 },
-        { id:'clr-pa120',  brand:'Thermalright', name:'Thermalright Peerless Assassin 120', price:179,  type:'air2',   maxTdp:245, quiet:90, power:7,  white:false, perf:84 },
-        { id:'clr-ak620',  brand:'DeepCool',     name:'DeepCool AK620 Digital (Air LCD)',   price:299,  type:'air2',   maxTdp:260, quiet:91, power:8,  white:false, perf:87 },
-        { id:'clr-nhd15',  brand:'Noctua',       name:'Noctua NH-D15 G2 (Flagship Air)',    price:599,  type:'air2',   maxTdp:280, quiet:97, power:7,  white:false, perf:92 },
-        { id:'clr-lf240',  brand:'Arctic',       name:'Arctic Liquid Freezer III 240',      price:319,  type:'aio240', maxTdp:270, quiet:91, power:11, white:false, perf:88 },
-        { id:'clr-lf360',  brand:'Arctic',       name:'Arctic Liquid Freezer III 360',      price:389,  type:'aio360', maxTdp:350, quiet:94, power:14, white:false, perf:96 },
-        { id:'clr-kraken', brand:'NZXT',         name:'NZXT Kraken Elite 360 RGB LCD',      price:1099, type:'aio360', maxTdp:360, quiet:95, power:16, white:false, perf:98 },
+        { id:'clr-spartan',brand:'Endorfy',      name:'Endorfy Spartan 5 (Air)',            price:69,   type:'air1',   maxTdp:130, quiet:80, power:4,  white:false, perf:55 },
+        { id:'clr-ax120',  brand:'Thermalright', name:'Thermalright Assassin X 120 R SE',   price:89,   type:'air1',   maxTdp:180, quiet:83, power:4,  white:false, perf:62 },
+        { id:'clr-se224',  brand:'ID-Cooling',   name:'ID-Cooling SE-224-XTS',              price:99,   type:'air1',   maxTdp:200, quiet:82, power:4,  white:false, perf:64 },
+        { id:'clr-fera5',  brand:'Endorfy',      name:'Endorfy Fera 5 (Air)',               price:139,  type:'air1',   maxTdp:160, quiet:84, power:5,  white:false, perf:66 },
+        { id:'clr-pa120',  brand:'Thermalright', name:'Thermalright Peerless Assassin 120 SE',price:189,type:'air2',   maxTdp:245, quiet:90, power:7,  white:false, perf:84 },
+        { id:'clr-ps120',  brand:'Thermalright', name:'Thermalright Phantom Spirit 120 SE', price:199,  type:'air2',   maxTdp:250, quiet:91, power:7,  white:false, perf:85 },
+        { id:'clr-ak620',  brand:'DeepCool',     name:'DeepCool AK620 Digital (Air LCD)',   price:329,  type:'air2',   maxTdp:260, quiet:91, power:8,  white:false, perf:87 },
+        { id:'clr-drp5',   brand:'be quiet!',    name:'be quiet! Dark Rock Pro 5',          price:449,  type:'air2',   maxTdp:270, quiet:96, power:7,  white:false, perf:89 },
+        { id:'clr-nhd15',  brand:'Noctua',       name:'Noctua NH-D15 G2 (Flagship Air)',    price:649,  type:'air2',   maxTdp:280, quiet:97, power:7,  white:false, perf:92 },
+        { id:'clr-lf240',  brand:'Arctic',       name:'Arctic Liquid Freezer III 240',      price:349,  type:'aio240', maxTdp:270, quiet:91, power:11, white:false, perf:88 },
+        { id:'clr-lf360',  brand:'Arctic',       name:'Arctic Liquid Freezer III 360',      price:429,  type:'aio360', maxTdp:350, quiet:94, power:14, white:false, perf:96 },
+        { id:'clr-lt720',  brand:'DeepCool',     name:'DeepCool LT720 360',                 price:549,  type:'aio360', maxTdp:340, quiet:92, power:14, white:false, perf:94 },
         { id:'clr-galwh',  brand:'Lian Li',      name:'Lian Li Galahad II LCD 360 White',   price:1049, type:'aio360', maxTdp:360, quiet:94, power:16, white:true,  perf:98 },
-        { id:'clr-h150i',  brand:'Corsair',      name:'Corsair iCUE LINK H150i LCD',        price:1149, type:'aio360', maxTdp:360, quiet:95, power:16, white:false, perf:100 }
+        { id:'clr-kraken', brand:'NZXT',         name:'NZXT Kraken Elite 360 RGB LCD',      price:1199, type:'aio360', maxTdp:360, quiet:95, power:16, white:false, perf:98 },
+        { id:'clr-h150i',  brand:'Corsair',      name:'Corsair iCUE LINK H150i LCD',        price:1299, type:'aio360', maxTdp:360, quiet:95, power:16, white:false, perf:100 }
       ],
       case: [
-        { id:'case-v200',  brand:'Endorfy',  name:'Endorfy Ventum 200 Air',        price:239,  style:'mesh', color:'black', formats:['ATX','mATX'], maxGpuMm:315, aio360:false, airflow:84, perf:74 },
-        { id:'case-pop',   brand:'Fractal',  name:'Fractal Design Pop Air',        price:359,  style:'mesh', color:'black', formats:['ATX','mATX'], maxGpuMm:405, aio360:false, airflow:88, perf:82 },
-        { id:'case-4000d', brand:'Corsair',  name:'Corsair 4000D Airflow',         price:389,  style:'mesh', color:'black', formats:['ATX','mATX'], maxGpuMm:360, aio360:true,  airflow:92, perf:88 },
-        { id:'case-l216',  brand:'Lian Li',  name:'Lian Li Lancool 216 RGB',       price:449,  style:'mesh', color:'black', formats:['ATX','mATX'], maxGpuMm:392, aio360:true,  airflow:97, perf:95 },
-        { id:'case-north', brand:'Fractal',  name:'Fractal Design North Charcoal', price:599,  style:'wood', color:'black', formats:['ATX','mATX'], maxGpuMm:355, aio360:true,  airflow:92, perf:93 },
-        { id:'case-h6wh',  brand:'NZXT',     name:'NZXT H6 Flow White',            price:489,  style:'aqua', color:'white', formats:['ATX','mATX'], maxGpuMm:365, aio360:true,  airflow:93, perf:94 },
-        { id:'case-o11v',  brand:'Lian Li',  name:'Lian Li O11 Vision Black',      price:629,  style:'aqua', color:'black', formats:['ATX','mATX'], maxGpuMm:455, aio360:true,  airflow:90, perf:95 },
-        { id:'case-nv7wh', brand:'Phanteks', name:'Phanteks NV7 White Full Tower', price:899,  style:'aqua', color:'white', formats:['ATX','mATX'], maxGpuMm:450, aio360:true,  airflow:94, perf:98 },
-        { id:'case-y70',   brand:'Hyte',     name:'Hyte Y70 Touch Infinite',       price:1599, style:'aqua', color:'black', formats:['ATX','mATX'], maxGpuMm:422, aio360:true,  airflow:94, perf:100 }
+        { id:'case-v200',  brand:'Endorfy',  name:'Endorfy Ventum 200 Air',        price:249,  style:'mesh', color:'black', formats:['ATX','mATX'], maxGpuMm:315, aio360:false, airflow:84, perf:74 },
+        { id:'case-s300',  brand:'Endorfy',  name:'Endorfy Signum 300 Air',        price:299,  style:'mesh', color:'black', formats:['ATX','mATX'], maxGpuMm:350, aio360:true,  airflow:88, perf:80 },
+        { id:'case-a3',    brand:'Lian Li',  name:'Lian Li A3-mATX Wood',          price:349,  style:'wood', color:'black', formats:['mATX'],       maxGpuMm:415, aio360:true,  airflow:90, perf:86 },
+        { id:'case-pop',   brand:'Fractal',  name:'Fractal Design Pop Air',        price:379,  style:'mesh', color:'black', formats:['ATX','mATX'], maxGpuMm:405, aio360:false, airflow:88, perf:82 },
+        { id:'case-arx500',brand:'Endorfy',  name:'Endorfy Arx 500 Air',           price:399,  style:'mesh', color:'black', formats:['ATX','mATX'], maxGpuMm:430, aio360:true,  airflow:93, perf:88 },
+        { id:'case-air903',brand:'Montech',  name:'Montech AIR 903 MAX',           price:399,  style:'mesh', color:'black', formats:['ATX','mATX'], maxGpuMm:400, aio360:true,  airflow:95, perf:89 },
+        { id:'case-4000d', brand:'Corsair',  name:'Corsair 4000D Airflow',         price:399,  style:'mesh', color:'black', formats:['ATX','mATX'], maxGpuMm:360, aio360:true,  airflow:92, perf:88 },
+        { id:'case-xtpro', brand:'Phanteks', name:'Phanteks XT Pro Ultra',         price:399,  style:'mesh', color:'black', formats:['ATX','mATX'], maxGpuMm:415, aio360:true,  airflow:93, perf:89 },
+        { id:'case-l216',  brand:'Lian Li',  name:'Lian Li Lancool 216 RGB',       price:469,  style:'mesh', color:'black', formats:['ATX','mATX'], maxGpuMm:392, aio360:true,  airflow:97, perf:95 },
+        { id:'case-king95',brand:'Montech',  name:'Montech KING 95 PRO White',     price:499,  style:'aqua', color:'white', formats:['ATX','mATX'], maxGpuMm:420, aio360:true,  airflow:88, perf:90 },
+        { id:'case-h6wh',  brand:'NZXT',     name:'NZXT H6 Flow White',            price:529,  style:'aqua', color:'white', formats:['ATX','mATX'], maxGpuMm:365, aio360:true,  airflow:93, perf:94 },
+        { id:'case-north', brand:'Fractal',  name:'Fractal Design North Charcoal', price:649,  style:'wood', color:'black', formats:['ATX','mATX'], maxGpuMm:355, aio360:true,  airflow:92, perf:93 },
+        { id:'case-o11v',  brand:'Lian Li',  name:'Lian Li O11 Vision Black',      price:679,  style:'aqua', color:'black', formats:['ATX','mATX'], maxGpuMm:455, aio360:true,  airflow:90, perf:95 },
+        { id:'case-y60',   brand:'Hyte',     name:'Hyte Y60',                      price:749,  style:'aqua', color:'black', formats:['ATX','mATX'], maxGpuMm:375, aio360:true,  airflow:88, perf:93 },
+        { id:'case-o11evo',brand:'Lian Li',  name:'Lian Li O11 Dynamic EVO RGB',   price:799,  style:'aqua', color:'black', formats:['ATX','mATX'], maxGpuMm:426, aio360:true,  airflow:91, perf:96 },
+        { id:'case-torrent',brand:'Fractal', name:'Fractal Design Torrent',        price:899,  style:'mesh', color:'black', formats:['ATX','mATX'], maxGpuMm:461, aio360:true,  airflow:100,perf:98 },
+        { id:'case-nv7wh', brand:'Phanteks', name:'Phanteks NV7 White Full Tower', price:949,  style:'aqua', color:'white', formats:['ATX','mATX'], maxGpuMm:450, aio360:true,  airflow:94, perf:98 },
+        { id:'case-y70',   brand:'Hyte',     name:'Hyte Y70 Touch Infinite',       price:1799, style:'aqua', color:'black', formats:['ATX','mATX'], maxGpuMm:422, aio360:true,  airflow:94, perf:100 }
       ]
     };
 
@@ -1369,7 +1452,7 @@
       } else if (cat === 'ram') {
         opts.push(['DDR4', 'Pamięć DDR4'], ['DDR5', 'Pamięć DDR5']);
       } else if (cat === 'ssd') {
-        opts.push(['Gen4', 'PCIe Gen4'], ['Gen5', 'PCIe Gen5']);
+        opts.push(['Gen3', 'PCIe Gen3'], ['Gen4', 'PCIe Gen4'], ['Gen5', 'PCIe Gen5']);
       } else if (cat === 'cooler') {
         opts.push(['air', 'Powietrzne (Air)'], ['aio', 'Wodne (AIO)']);
       } else if (cat === 'case') {
@@ -2313,6 +2396,10 @@
     // INIT
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
+      const partsCount = Object.values(PARTS).reduce((n, list) => n + list.length, 0);
+      document.getElementById('heroPartsCount').textContent = partsCount;
+      document.getElementById('statPartsCount').textContent = partsCount;
+      document.getElementById('heroPricesDate').textContent = PRICES_DATE;
       renderPresets();
       renderGlossary();
       initChecklist();
